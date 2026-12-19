@@ -142,7 +142,7 @@
        ========================================================================= */
     .header {
       flex-shrink: 0;
-      padding: max(0.85rem, env(safe-area-inset-top)) 1.15rem 0.65rem;
+      padding: calc(env(safe-area-inset-top, 0px) + 0.85rem) 1.15rem 0.65rem;
     }
 
     .topbar {
@@ -1544,7 +1544,7 @@
       // 1. BUILT-IN FOOD DATABASE (40 common foods, Croatian & English aliases)
       // =========================================================================
       const DEFAULT_FOODS = [
-        { id: 'piletina', name: 'piletina', aliases: ['pileca prsa', 'chicken', 'chicken breast', 'piletina prsa'], raw: { p: 23, k: 110 }, cooked: { p: 31, k: 165 } },
+        { id: 'piletina', name: 'pileća prsa', aliases: ['piletina', 'pileca prsa', 'chicken', 'chicken breast', 'piletina prsa'], raw: { p: 23, k: 110 }, cooked: { p: 31, k: 165 } },
         { id: 'puretina', name: 'puretina', aliases: ['pureca prsa', 'turkey', 'turkey breast'], raw: { p: 24, k: 111 }, cooked: { p: 30, k: 147 } },
         { id: 'junetina', name: 'junetina', aliases: ['govedina', 'beef', 'steak', 'biftek'], raw: { p: 21, k: 150 }, cooked: { p: 28, k: 210 } },
         { id: 'svinjetina', name: 'svinjetina', aliases: ['svinjski but', 'pork', 'kare', 'vratina'], raw: { p: 21, k: 143 }, cooked: { p: 27, k: 195 } },
@@ -1552,7 +1552,8 @@
         { id: 'bjelanjak', name: 'bjelanjak', aliases: ['bjelanjci', 'egg white', 'egg whites'], raw: { p: 11, k: 52 }, cooked: { p: 11, k: 52 }, piece: { p: 3.6, k: 17, unit: 'kom', plural: 'bjelanjka' } },
         { id: 'posni_sir', name: 'posni sir', aliases: ['svjezi sir', 'cottage cheese', 'zrnati sir'], raw: { p: 12, k: 75 }, cooked: { p: 12, k: 75 } },
         { id: 'skyr', name: 'skyr', aliases: [], raw: { p: 11, k: 63 }, cooked: { p: 11, k: 63 } },
-        { id: 'grcki_jogurt', name: 'grčki jogurt', aliases: ['greek yogurt', 'jogurt'], raw: { p: 10, k: 59 }, cooked: { p: 10, k: 59 } },
+        { id: 'grcki_jogurt', name: 'grčki jogurt 0%', aliases: ['greek yogurt', 'jogurt', 'grcki jogurt', 'grcki jogurt 0'], raw: { p: 10, k: 57 }, cooked: { p: 10, k: 57 } },
+        { id: 'grcki_jogurt_2', name: 'grčki jogurt 2%', aliases: ['greek yogurt 2', 'jogurt 2', 'grcki jogurt 2'], raw: { p: 9, k: 73 }, cooked: { p: 9, k: 73 } },
         { id: 'mlijeko', name: 'mlijeko', aliases: ['milk'], raw: { p: 3.3, k: 50 }, cooked: { p: 3.3, k: 50 } },
         { id: 'gauda', name: 'sir gauda', aliases: ['gauda', 'gouda', 'sir', 'cheese', 'edamer'], raw: { p: 25, k: 356 }, cooked: { p: 25, k: 356 } },
         { id: 'mozzarella', name: 'mozzarella', aliases: ['mocarela'], raw: { p: 18, k: 280 }, cooked: { p: 18, k: 280 } },
@@ -1584,6 +1585,11 @@
         { id: 'cokolada', name: 'čokolada', aliases: ['chocolate', 'mlijecna cokolada'], raw: { p: 7, k: 535 }, cooked: { p: 7, k: 535 } },
         { id: 'sladoled', name: 'sladoled', aliases: ['ice cream'], raw: { p: 3.5, k: 207 }, cooked: { p: 3.5, k: 207 } },
         { id: 'kava_mlijeko', name: 'kava s mlijekom', aliases: ['kava', 'cappuccino', 'latte', 'coffee'], raw: { p: 2, k: 35 }, cooked: { p: 2, k: 35 }, piece: { p: 3, k: 55, unit: 'šalica' } },
+        { id: 'kfc_strips', name: 'KFC strips', aliases: ['kfc', 'kfc stripes', 'kfc strips', 'strips', 'stripsi'], raw: { p: 18, k: 245 }, cooked: { p: 18, k: 245 }, piece: { p: 8, k: 110, unit: 'kom', plural: 'stripsa' } },
+        { id: 'bigmac', name: 'Big Mac', aliases: ['bigmac', 'big mac', 'mcdonalds'], raw: { p: 12, k: 240 }, cooked: { p: 12, k: 240 }, piece: { p: 26, k: 503, unit: 'kom', plural: 'Big Maca' } },
+        { id: 'mcchicken', name: 'McChicken', aliases: ['mcchicken', 'mc chicken', 'mcdonalds'], raw: { p: 10, k: 265 }, cooked: { p: 10, k: 265 }, piece: { p: 15, k: 400, unit: 'kom', plural: 'McChickena' } },
+        { id: 'bigtasty', name: 'Big Tasty', aliases: ['big tasty', 'bigtasty', 'mcdonalds'], raw: { p: 11.5, k: 255 }, cooked: { p: 11.5, k: 255 }, piece: { p: 38, k: 840, unit: 'kom', plural: 'Big Tastya' } },
+        { id: 'double_cheeseburger', name: 'Double Cheeseburger', aliases: ['double cheeseburger', 'dvostruki cheeseburger', 'double cheese', 'mcdonalds'], raw: { p: 16, k: 273 }, cooked: { p: 16, k: 273 }, piece: { p: 26, k: 450, unit: 'kom', plural: 'Double Cheeseburgera' } },
       ];
 
       // =========================================================================
