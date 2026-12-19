@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="hr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Gram</title>
+
+  <!-- iOS Native PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gram" />
+  <meta name="theme-color" content="#000000" id="theme-color-meta" />
+
+  <!-- Inline SVG App Icon (URL-encoded, zero external requests) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23000000'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%231c1c1e' stroke-width='14'/%3E%3Cpath d='M90 36 A54 54 0 1 1 36 90' fill='none' stroke='%2334d399' stroke-width='14' stroke-linecap='round'/%3E%3Ctext x='90' y='105' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='44' font-weight='700' fill='%23ffffff' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='-apple-system,sans-serif' font-size='32' font-weight='700' fill='%2334d399' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (OLED Dark default + crisp iOS Light)
+       ========================================================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg: #000000;
+      --bg-elevated: #0d0d0f;
+      --surface: #111111;
+      --surface-2: #1c1c1e;
+      --surface-hover: #242426;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-text: #000000;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --track: #222225;
+      --backdrop: rgba(0, 0, 0, 0.68);
+      --bar-bg: rgba(0, 0, 0, 0.88);
+      --shadow-sm: none;
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="light"] {
+      --bg: #f2f2f7;
+      --bg-elevated: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e9e9ee;
+      --surface-hover: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.07);
+      --border-strong: rgba(0, 0, 0, 0.12);
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-text: #ffffff;
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.1);
+      --track: #e4e4e7;
+      --backdrop: rgba(0, 0, 0, 0.45);
+      --bar-bg: rgba(242, 242, 247, 0.9);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.16);
+    }
+
+    /* =========================================================================
+       RESET & BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button:active {
+      opacity: 0.72;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       APP SHELL
+       ========================================================================= */
+    .app {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       HEADER & TOP BAR
+       ========================================================================= */
+    .header {
+      flex-shrink: 0;
+      padding: max(0.85rem, env(safe-area-inset-top)) 1.15rem 0.65rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 0.55rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .date-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .date-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .date-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .countdown {
+      margin-top: 2px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: -0.005em;
+    }
+
+    .back-today-btn {
+      margin-top: 3px;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      transition: transform 0.12s ease;
+    }
+
+    .back-today-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================================
+       7-DAY HORIZONTAL STRIP
+       ========================================================================= */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.3rem;
+      margin-top: 0.85rem;
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 0.15rem 0.42rem;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-pill:active {
+      transform: scale(0.94);
+    }
+
+    .day-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .day-pill-name {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+
+    .day-pill.active .day-pill-name {
+      color: var(--bg);
+      opacity: 0.72;
+    }
+
+    .day-pill-num {
+      margin-top: 2px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .day-pill-dot {
+      margin-top: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    .day-pill.has-data .day-pill-dot {
+      background: var(--accent);
+    }
+
+    .day-pill.active.has-data .day-pill-dot {
+      background: var(--accent);
+    }
+
+    /* =========================================================================
+       HERO TOTALS (DIME STYLE)
+       ========================================================================= */
+    .totals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .total-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .total-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .total-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .total-goal {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .total-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.22rem;
+      margin-top: 0.3rem;
+    }
+
+    .total-value {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .total-value.protein {
+      color: var(--accent);
+    }
+
+    .total-unit {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .total-unit.protein {
+      color: var(--accent);
+      opacity: 0.75;
+    }
+
+    .progress-track {
+      margin-top: 0.7rem;
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    }
+
+    .progress-fill.protein { background: var(--accent); }
+    .progress-fill.kcal { background: var(--amber); }
+    .progress-fill.over { background: var(--danger); }
+
+    .total-sub {
+      margin-top: 0.38rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       ENTRIES LIST
+       ========================================================================= */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.35rem 1.15rem 1.25rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .main::-webkit-scrollbar {
+      display: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.2rem 0.5rem;
+    }
+
+    .section-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .section-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.6rem 1.25rem;
+      border-radius: 22px;
+      border: 1px dashed var(--border-strong);
+    }
+
+    .empty-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .empty-sub {
+      margin-top: 0.3rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .example-chip {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .entry-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--danger);
+      animation: fadeSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .entry-delete-bg {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .entry-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.78rem 0.75rem 0.78rem 0.95rem;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .entry-card.swiping {
+      transition: none;
+    }
+
+    .entry-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .entry-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.38rem;
+      line-height: 1.35;
+    }
+
+    .entry-name {
+      font-size: 0.93rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .entry-macros {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.22rem;
+    }
+
+    .entry-time {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .prep-pill {
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      transition: transform 0.12s ease;
+    }
+
+    .prep-pill.cooked {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .prep-pill:active {
+      transform: scale(0.92);
+    }
+
+    .entry-remove-btn {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .entry-remove-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .entry-remove-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* =========================================================================
+       BOTTOM QUICK-ADD BAR
+       ========================================================================= */
+    .bottom-bar {
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+      padding: 0.6rem 0.95rem max(0.7rem, env(safe-area-inset-bottom));
+      background: var(--bar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+    }
+
+    .autocomplete {
+      position: absolute;
+      left: 0.95rem;
+      right: 0.95rem;
+      bottom: 100%;
+      margin-bottom: 0.45rem;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 0.3rem;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .autocomplete::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ac-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.58rem 0.7rem;
+      border-radius: 11px;
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .ac-item:hover, .ac-item:active {
+      background: var(--surface-2);
+    }
+
+    .ac-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ac-meta {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .preview-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+
+    .preview-text {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-hint {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.48rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 11px;
+      background: var(--surface-2);
+    }
+
+    .seg-btn {
+      padding: 0.28rem 0.78rem;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .target-day-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .manual-btn {
+      padding: 0.28rem 0.62rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.12s ease;
+    }
+
+    .manual-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .input-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .quick-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 2.3rem 0 0.95rem;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 16px; /* prevents iOS Safari zoom */
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .quick-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .quick-input:focus {
+      border-color: var(--accent);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .clear-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .submit-btn {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.93);
+    }
+
+    .submit-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* =========================================================================
+       TOAST
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      top: max(4.2rem, calc(env(safe-area-inset-top) + 3.4rem));
+      left: 50%;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: 999px;
+      background: #1c1c1e;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transform: translate(-50%, -14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .toast-undo {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       MODALS / BOTTOM SHEETS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: var(--backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+      .modal-sheet {
+        border-radius: 26px !important;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      padding: 1.2rem 1.2rem max(1.2rem, env(safe-area-inset-bottom));
+      border-radius: 26px 26px 0 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-sheet::-webkit-scrollbar {
+      display: none;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 0.32rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 0.85rem;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--accent);
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: left;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+    }
+
+    /* Settings groups */
+    .settings-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .settings-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .group-label {
+      padding: 0 0.25rem 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .group-pad {
+      padding: 0.9rem;
+    }
+
+    .row-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.82rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      border-top: 1px solid var(--border);
+    }
+
+    .row-item:first-child {
+      border-top: none;
+    }
+
+    .row-item.danger {
+      color: var(--danger);
+    }
+
+    .row-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* iOS Switch */
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch.on {
+      background: var(--accent);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .switch.on .switch-knob {
+      transform: translateX(20px);
+    }
+
+    /* 7-Day Summary Modal */
+    .avg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .avg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.78rem 0.9rem;
+    }
+
+    .avg-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .avg-val {
+      margin-top: 0.22rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .avg-val.protein {
+      color: var(--accent);
+    }
+
+    .history-row {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding: 0.78rem 0.95rem;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .history-row:first-child {
+      border-top: none;
+    }
+
+    .history-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .history-day {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .history-count {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-left: 0.3rem;
+      font-weight: 500;
+    }
+
+    .history-nums {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .history-nums .p {
+      color: var(--accent);
+    }
+
+    .history-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .mini-track {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .mini-fill.p { background: var(--accent); }
+    .mini-fill.k { background: var(--amber); }
+
+    .custom-food-empty {
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .custom-food-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="topbar">
+        <!-- 7-day summary button -->
+        <button id="open-history-btn" type="button" class="icon-btn" aria-label="Zadnjih 7 dana">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6" />
+          </svg>
+          <span>7d</span>
+        </button>
+
+        <!-- Active Day & Reset Countdown -->
+        <div class="date-center">
+          <div class="date-title-row">
+            <h1 id="date-title" class="date-title">Danas</h1>
+          </div>
+          <p id="reset-countdown" class="countdown tabular">Reset za --h --m</p>
+          <button id="back-today-btn" type="button" class="back-today-btn hidden">Natrag na danas</button>
+        </div>
+
+        <!-- Settings button -->
+        <button id="open-settings-btn" type="button" class="icon-btn" aria-label="Postavke">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 7-Day Horizontal Selector Strip -->
+      <nav id="week-strip" class="week-strip" aria-label="Zadnjih 7 dana"></nav>
+
+      <!-- Hero Totals -->
+      <div class="totals-grid">
+        <div class="total-card">
+          <div class="total-head">
+            <span class="total-label">Proteini</span>
+            <span id="protein-goal-label" class="total-goal tabular">/ 160g</span>
+          </div>
+          <div class="total-value-row">
+            <span id="total-protein" class="total-value protein tabular">0</span>
+            <span class="total-unit protein">g</span>
+          </div>
+          <div class="progress-track">
+            <div id="protein-bar" class="progress-fill protein"></div>
+          </div>
+          <p id="protein-remaining" class="total-sub tabular">još 160g</p>
+        </div>
+
+        <div class="total-card">
+          <div class="total-head">
+            <span class="total-label">Kalorije</span>
+            <span id="kcal-goal-label" class="total-goal tabular">/ 2200</span>
+          </div>
+          <div class="total-value-row">
+            <span id="total-kcal" class="total-value tabular">0</span>
+            <span class="total-unit">kcal</span>
+          </div>
+          <div class="progress-track">
+            <div id="kcal-bar" class="progress-fill kcal"></div>
+          </div>
+          <p id="kcal-remaining" class="total-sub tabular">još 2200 kcal</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== ENTRIES LIST ==================== -->
+    <main class="main">
+      <div class="section-head">
+        <h2 class="section-title">Unosi</h2>
+        <span id="entry-count" class="section-count tabular"></span>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p id="empty-title" class="empty-title">Ništa još upisano danas.</p>
+        <p class="empty-sub">
+          Npr. upiši: <button type="button" class="example-chip" data-example="piletina 100g">piletina 100g</button>
+        </p>
+      </div>
+
+      <ul id="entries-list" class="entries-list"></ul>
+    </main>
+
+    <!-- ==================== UNDO TOAST ==================== -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <span id="toast-message">Obrisano</span>
+      <button id="toast-undo-btn" type="button" class="toast-undo hidden">Poništi</button>
+    </div>
+
+    <!-- ==================== STICKY BOTTOM INPUT BAR ==================== -->
+    <div class="bottom-bar">
+      <!-- Autocomplete Dropdown -->
+      <div id="autocomplete-list" class="autocomplete hidden"></div>
+
+      <!-- Live Preview Pill -->
+      <div id="live-preview" class="preview-pill hidden">
+        <span id="preview-text" class="preview-text tabular"></span>
+        <span id="preview-hint" class="preview-hint">Enter</span>
+      </div>
+
+      <!-- Sirovo / Kuhano Toggle + Manual Entry -->
+      <div class="controls-row">
+        <div class="segmented" role="radiogroup" aria-label="Stanje namirnice">
+          <button id="toggle-raw" type="button" class="seg-btn active">Sirovo</button>
+          <button id="toggle-cooked" type="button" class="seg-btn">Kuhano</button>
+        </div>
+
+        <div class="controls-right">
+          <span id="target-day-tag" class="target-day-tag hidden"></span>
+          <button id="open-manual-btn" type="button" class="manual-btn">+ Ručno</button>
+        </div>
+      </div>
+
+      <!-- Quick Input Form -->
+      <form id="quick-add-form" class="input-form" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            id="quick-input"
+            type="text"
+            class="quick-input"
+            inputmode="text"
+            enterkeyhint="done"
+            placeholder="piletina 100g, 2 jaja, riza 150..."
+          />
+          <button id="clear-input-btn" type="button" class="clear-btn hidden" aria-label="Očisti">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="submit-btn" aria-label="Dodaj">
+          <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- ==================== MODAL: 7-DAY HISTORY SUMMARY ==================== -->
+    <div id="history-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <h3 class="modal-title">Zadnjih 7 dana</h3>
+            <p class="modal-sub">Tapni dan za prikaz svih unosa</p>
+          </div>
+          <button type="button" class="close-btn close-modal" aria-label="Zatvori">
+            <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="avg-grid">
+          <div class="avg-card">
+            <div class="avg-label">Prosjek proteina</div>
+            <div id="avg-protein" class="avg-val protein tabular">0g</div>
+          </div>
+          <div class="avg-card">
+            <div class="avg-label">Prosjek kalorija</div>
+            <div id="avg-kcal" class="avg-val tabular">0 kcal</div>
+          </div>
+        </div>
+
+        <div id="history-list" class="group-card"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: NEW / UNKNOWN FOOD ==================== -->
+    <div id="custom-food-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <h3 class="modal-title">Nova namirnica</h3>
+            <p id="custom-food-subtitle" class="modal-sub">Nije pronađena u bazi</p>
+          </div>
+          <button type="button" class="close-btn close-modal" aria-label="Zatvori">
+            <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="custom-food-form" class="form-stack">
+          <div>
+            <label class="field-label" for="cf-name">Naziv</label>
+            <input id="cf-name" type="text" class="field-input" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="cf-protein">Proteini (na 100g)</label>
+              <input id="cf-protein" type="number" step="0.1" min="0" class="field-input tabular" required placeholder="npr. 20" />
+            </div>
+            <div>
+              <label class="field-label" for="cf-kcal">Kalorije (na 100g)</label>
+              <input id="cf-kcal" type="number" step="1" min="0" class="field-input tabular" required placeholder="npr. 250" />
+            </div>
+          </div>
+
+          <button id="cf-toggle-cooked" type="button" class="link-btn">+ Dodaj vrijednosti za kuhano (opcionalno)</button>
+
+          <div id="cf-cooked-fields" class="form-grid-2 hidden">
+            <div>
+              <label class="field-label" for="cf-cooked-protein">Kuhano P (100g)</label>
+              <input id="cf-cooked-protein" type="number" step="0.1" min="0" class="field-input tabular" placeholder="npr. 26" />
+            </div>
+            <div>
+              <label class="field-label" for="cf-cooked-kcal">Kuhano kcal (100g)</label>
+              <input id="cf-cooked-kcal" type="number" step="1" min="0" class="field-input tabular" placeholder="npr. 310" />
+            </div>
+          </div>
+
+          <label class="check-row">
+            <span>Spremi u bazu za ubuduće</span>
+            <input id="cf-save-db" type="checkbox" checked />
+          </label>
+
+          <button type="submit" class="primary-btn">Dodaj unos</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MANUAL ENTRY ==================== -->
+    <div id="manual-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <h3 class="modal-title">Ručni unos</h3>
+            <p class="modal-sub">Brzi upis ukupnih vrijednosti (npr. restoran)</p>
+          </div>
+          <button type="button" class="close-btn close-modal" aria-label="Zatvori">
+            <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="manual-form" class="form-stack">
+          <div>
+            <label class="field-label" for="m-name">Opis obroka</label>
+            <input id="m-name" type="text" class="field-input" required placeholder="npr. Burger iz restorana" />
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="m-protein">Proteini (g)</label>
+              <input id="m-protein" type="number" step="0.1" min="0" class="field-input tabular" required placeholder="35" />
+            </div>
+            <div>
+              <label class="field-label" for="m-kcal">Kalorije (kcal)</label>
+              <input id="m-kcal" type="number" step="1" min="0" class="field-input tabular" required placeholder="650" />
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">Spremi obrok</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SETTINGS ==================== -->
+    <div id="settings-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h3 class="modal-title">Postavke</h3>
+          <button type="button" class="close-btn close-modal" aria-label="Zatvori">
+            <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Daily Goals -->
+        <section class="settings-group">
+          <h4 class="group-label">Dnevni ciljevi</h4>
+          <div class="group-card group-pad">
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="goal-protein-input">Proteini (g)</label>
+                <input id="goal-protein-input" type="number" min="10" max="1000" step="1" class="field-input tabular" />
+              </div>
+              <div>
+                <label class="field-label" for="goal-kcal-input">Kalorije (kcal)</label>
+                <input id="goal-kcal-input" type="number" min="500" max="10000" step="10" class="field-input tabular" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 24h Reset Cycle -->
+        <section class="settings-group">
+          <h4 class="group-label">24-satni reset</h4>
+          <div class="group-card">
+            <div class="row-item">
+              <label for="reset-hour-select">Vrijeme reseta dana</label>
+              <select id="reset-hour-select" class="field-select tabular" style="width: 108px; height: 36px;">
+                <option value="0">00:00</option>
+                <option value="1">01:00</option>
+                <option value="2">02:00</option>
+                <option value="3">03:00</option>
+                <option value="4">04:00</option>
+                <option value="5">05:00</option>
+                <option value="6">06:00</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Appearance -->
+        <section class="settings-group">
+          <h4 class="group-label">Izgled</h4>
+          <div class="group-card">
+            <div class="row-item">
+              <span>Tamni način (OLED)</span>
+              <button id="theme-toggle-btn" type="button" class="switch on" role="switch" aria-checked="true" aria-label="Tamni način">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Custom Saved Foods -->
+        <section class="settings-group">
+          <h4 class="group-label">Moje spremljene namirnice</h4>
+          <div id="custom-foods-list" class="group-card"></div>
+        </section>
+
+        <!-- Data & Reset -->
+        <section class="settings-group">
+          <h4 class="group-label">Podaci</h4>
+          <div class="group-card">
+            <button id="export-btn" type="button" class="row-item">
+              <span>Izvezi podatke (JSON)</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </button>
+            <label class="row-item" style="cursor: pointer;">
+              <span>Uvezi podatke (JSON)</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <input id="import-input" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="clear-today-btn" type="button" class="row-item danger">
+              <span id="clear-today-label">Resetiraj današnje unose</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. BUILT-IN FOOD DATABASE (40 common foods, Croatian & English aliases)
+      // =========================================================================
+      const DEFAULT_FOODS = [
+        { id: 'piletina', name: 'piletina', aliases: ['pileca prsa', 'chicken', 'chicken breast', 'piletina prsa'], raw: { p: 23, k: 110 }, cooked: { p: 31, k: 165 } },
+        { id: 'puretina', name: 'puretina', aliases: ['pureca prsa', 'turkey', 'turkey breast'], raw: { p: 24, k: 111 }, cooked: { p: 30, k: 147 } },
+        { id: 'junetina', name: 'junetina', aliases: ['govedina', 'beef', 'steak', 'biftek'], raw: { p: 21, k: 150 }, cooked: { p: 28, k: 210 } },
+        { id: 'svinjetina', name: 'svinjetina', aliases: ['svinjski but', 'pork', 'kare', 'vratina'], raw: { p: 21, k: 143 }, cooked: { p: 27, k: 195 } },
+        { id: 'jaja', name: 'jaje', aliases: ['jaja', 'egg', 'eggs'], raw: { p: 12.5, k: 143 }, cooked: { p: 12.5, k: 143 }, piece: { p: 6.5, k: 78, unit: 'kom', plural: 'jaja' } },
+        { id: 'bjelanjak', name: 'bjelanjak', aliases: ['bjelanjci', 'egg white', 'egg whites'], raw: { p: 11, k: 52 }, cooked: { p: 11, k: 52 }, piece: { p: 3.6, k: 17, unit: 'kom', plural: 'bjelanjka' } },
+        { id: 'posni_sir', name: 'posni sir', aliases: ['svjezi sir', 'cottage cheese', 'zrnati sir'], raw: { p: 12, k: 75 }, cooked: { p: 12, k: 75 } },
+        { id: 'skyr', name: 'skyr', aliases: [], raw: { p: 11, k: 63 }, cooked: { p: 11, k: 63 } },
+        { id: 'grcki_jogurt', name: 'grčki jogurt', aliases: ['greek yogurt', 'jogurt'], raw: { p: 10, k: 59 }, cooked: { p: 10, k: 59 } },
+        { id: 'mlijeko', name: 'mlijeko', aliases: ['milk'], raw: { p: 3.3, k: 50 }, cooked: { p: 3.3, k: 50 } },
+        { id: 'gauda', name: 'sir gauda', aliases: ['gauda', 'gouda', 'sir', 'cheese', 'edamer'], raw: { p: 25, k: 356 }, cooked: { p: 25, k: 356 } },
+        { id: 'mozzarella', name: 'mozzarella', aliases: ['mocarela'], raw: { p: 18, k: 280 }, cooked: { p: 18, k: 280 } },
+        { id: 'riza', name: 'riža', aliases: ['rice', 'bijela riza', 'basmati'], raw: { p: 7, k: 360 }, cooked: { p: 2.7, k: 130 } },
+        { id: 'tjestenina', name: 'tjestenina', aliases: ['pasta', 'makaroni', 'spageti'], raw: { p: 13, k: 370 }, cooked: { p: 5, k: 158 } },
+        { id: 'krumpir', name: 'krumpir', aliases: ['potato', 'potatoes'], raw: { p: 2, k: 77 }, cooked: { p: 2, k: 87 } },
+        { id: 'batat', name: 'batat', aliases: ['sweet potato'], raw: { p: 1.6, k: 86 }, cooked: { p: 2, k: 90 } },
+        { id: 'zobene', name: 'zobene', aliases: ['zobene pahuljice', 'oats', 'oatmeal'], raw: { p: 13.5, k: 379 }, cooked: { p: 2.5, k: 71 } },
+        { id: 'kruh', name: 'kruh', aliases: ['bread', 'bijeli kruh'], raw: { p: 9, k: 265 }, cooked: { p: 9, k: 265 } },
+        { id: 'tost', name: 'tost', aliases: ['toast', 'integralni kruh', 'crni kruh'], raw: { p: 9.5, k: 260 }, cooked: { p: 9.5, k: 260 }, piece: { p: 2.4, k: 65, unit: 'šnite', plural: 'tosta' } },
+        { id: 'banana', name: 'banana', aliases: ['banane'], raw: { p: 1.1, k: 89 }, cooked: { p: 1.1, k: 89 }, piece: { p: 1.3, k: 105, unit: 'kom', plural: 'banane' } },
+        { id: 'jabuka', name: 'jabuka', aliases: ['jabuke', 'apple'], raw: { p: 0.3, k: 52 }, cooked: { p: 0.3, k: 52 }, piece: { p: 0.5, k: 95, unit: 'kom', plural: 'jabuke' } },
+        { id: 'whey', name: 'whey', aliases: ['protein', 'mjerica', 'whey protein', 'shake'], raw: { p: 78, k: 385 }, cooked: { p: 78, k: 385 }, piece: { p: 23.4, k: 116, unit: 'mjerica' } },
+        { id: 'tuna', name: 'tuna', aliases: ['tuna u salamuri', 'tunjevina', 'tuna u vlastitom soku'], raw: { p: 24, k: 108 }, cooked: { p: 24, k: 108 } },
+        { id: 'losos', name: 'losos', aliases: ['salmon'], raw: { p: 20, k: 208 }, cooked: { p: 22, k: 206 } },
+        { id: 'oslic', name: 'oslić', aliases: ['hake', 'bijela riba', 'white fish'], raw: { p: 17, k: 82 }, cooked: { p: 21, k: 100 } },
+        { id: 'cevapi', name: 'ćevapi', aliases: ['cevap'], raw: { p: 17, k: 250 }, cooked: { p: 20, k: 290 } },
+        { id: 'burek', name: 'burek', aliases: ['burek meso', 'burek s mesom', 'burek sa mesom', 'sirnica', 'burek sa sirom'], raw: { p: 10, k: 310 }, cooked: { p: 10, k: 310 } },
+        { id: 'prsut', name: 'pršut', aliases: ['prosciutto'], raw: { p: 26, k: 250 }, cooked: { p: 26, k: 250 } },
+        { id: 'sunka', name: 'šunka', aliases: ['ham', 'salama', 'pileca prsa salama', 'pureca salama'], raw: { p: 19, k: 105 }, cooked: { p: 19, k: 105 } },
+        { id: 'kikiriki_maslac', name: 'kikiriki maslac', aliases: ['maslac od kikirikija', 'peanut butter'], raw: { p: 25, k: 588 }, cooked: { p: 25, k: 588 } },
+        { id: 'bademi', name: 'bademi', aliases: ['badem', 'almonds'], raw: { p: 21, k: 579 }, cooked: { p: 21, k: 579 } },
+        { id: 'maslinovo_ulje', name: 'maslinovo ulje', aliases: ['olive oil', 'ulje'], raw: { p: 0, k: 884 }, cooked: { p: 0, k: 884 } },
+        { id: 'avokado', name: 'avokado', aliases: ['avocado'], raw: { p: 2, k: 160 }, cooked: { p: 2, k: 160 }, piece: { p: 3, k: 240, unit: 'kom' } },
+        { id: 'brokula', name: 'brokula', aliases: ['broccoli'], raw: { p: 2.8, k: 34 }, cooked: { p: 2.4, k: 35 } },
+        { id: 'grah', name: 'grah', aliases: ['beans', 'grah iz konzerve'], raw: { p: 21, k: 333 }, cooked: { p: 8, k: 115 } },
+        { id: 'leca', name: 'leća', aliases: ['lentils'], raw: { p: 25, k: 352 }, cooked: { p: 9, k: 116 } },
+        { id: 'slanutak', name: 'slanutak', aliases: ['chickpeas'], raw: { p: 20, k: 364 }, cooked: { p: 8.9, k: 164 } },
+        { id: 'cokolada', name: 'čokolada', aliases: ['chocolate', 'mlijecna cokolada'], raw: { p: 7, k: 535 }, cooked: { p: 7, k: 535 } },
+        { id: 'sladoled', name: 'sladoled', aliases: ['ice cream'], raw: { p: 3.5, k: 207 }, cooked: { p: 3.5, k: 207 } },
+        { id: 'kava_mlijeko', name: 'kava s mlijekom', aliases: ['kava', 'cappuccino', 'latte', 'coffee'], raw: { p: 2, k: 35 }, cooked: { p: 2, k: 35 }, piece: { p: 3, k: 55, unit: 'šalica' } },
+      ];
+
+      // =========================================================================
+      // 2. STATE & STORAGE KEYS
+      // =========================================================================
+      const KEYS = {
+        logs: 'gram_logs_v1',
+        foods: 'gram_custom_foods_v1',
+        goals: 'gram_goals_v1',
+        theme: 'gram_theme_v1',
+        resetHour: 'gram_reset_hour_v1',
+      };
+
+      const state = {
+        resetHour: 0,       // 0..6 (default 00:00)
+        todayKey: '',       // active 24h cycle date key (YYYY-MM-DD)
+        selectedKey: '',    // currently viewed date key (YYYY-MM-DD)
+        prepState: 'raw',   // 'raw' | 'cooked'
+        logs: {},           // { 'YYYY-MM-DD': [Entry, ...] }
+        customFoods: [],
+        goals: { protein: 160, kcal: 2200 },
+        theme: 'dark',
+        pendingCustom: null,
+        lastDeleted: null,
+        confirmClear: false,
+      };
+
+      // =========================================================================
+      // 3. DOM ELEMENTS
+      // =========================================================================
+      const el = {
+        html: document.documentElement,
+        themeMeta: document.getElementById('theme-color-meta'),
+        dateTitle: document.getElementById('date-title'),
+        resetCountdown: document.getElementById('reset-countdown'),
+        backTodayBtn: document.getElementById('back-today-btn'),
+        weekStrip: document.getElementById('week-strip'),
+        totalProtein: document.getElementById('total-protein'),
+        totalKcal: document.getElementById('total-kcal'),
+        proteinGoalLabel: document.getElementById('protein-goal-label'),
+        kcalGoalLabel: document.getElementById('kcal-goal-label'),
+        proteinBar: document.getElementById('protein-bar'),
+        kcalBar: document.getElementById('kcal-bar'),
+        proteinRemaining: document.getElementById('protein-remaining'),
+        kcalRemaining: document.getElementById('kcal-remaining'),
+        entryCount: document.getElementById('entry-count'),
+        emptyState: document.getElementById('empty-state'),
+        emptyTitle: document.getElementById('empty-title'),
+        entriesList: document.getElementById('entries-list'),
+        autocompleteList: document.getElementById('autocomplete-list'),
+        livePreview: document.getElementById('live-preview'),
+        previewText: document.getElementById('preview-text'),
+        previewHint: document.getElementById('preview-hint'),
+        toggleRaw: document.getElementById('toggle-raw'),
+        toggleCooked: document.getElementById('toggle-cooked'),
+        targetDayTag: document.getElementById('target-day-tag'),
+        quickAddForm: document.getElementById('quick-add-form'),
+        quickInput: document.getElementById('quick-input'),
+        clearInputBtn: document.getElementById('clear-input-btn'),
+        openManualBtn: document.getElementById('open-manual-btn'),
+        openSettingsBtn: document.getElementById('open-settings-btn'),
+        openHistoryBtn: document.getElementById('open-history-btn'),
+        historyModal: document.getElementById('history-modal'),
+        avgProtein: document.getElementById('avg-protein'),
+        avgKcal: document.getElementById('avg-kcal'),
+        historyList: document.getElementById('history-list'),
+        customFoodModal: document.getElementById('custom-food-modal'),
+        customFoodForm: document.getElementById('custom-food-form'),
+        customFoodSubtitle: document.getElementById('custom-food-subtitle'),
+        cfName: document.getElementById('cf-name'),
+        cfProtein: document.getElementById('cf-protein'),
+        cfKcal: document.getElementById('cf-kcal'),
+        cfToggleCooked: document.getElementById('cf-toggle-cooked'),
+        cfCookedFields: document.getElementById('cf-cooked-fields'),
+        cfCookedProtein: document.getElementById('cf-cooked-protein'),
+        cfCookedKcal: document.getElementById('cf-cooked-kcal'),
+        cfSaveDb: document.getElementById('cf-save-db'),
+        manualModal: document.getElementById('manual-modal'),
+        manualForm: document.getElementById('manual-form'),
+        mName: document.getElementById('m-name'),
+        mProtein: document.getElementById('m-protein'),
+        mKcal: document.getElementById('m-kcal'),
+        settingsModal: document.getElementById('settings-modal'),
+        goalProteinInput: document.getElementById('goal-protein-input'),
+        goalKcalInput: document.getElementById('goal-kcal-input'),
+        resetHourSelect: document.getElementById('reset-hour-select'),
+        themeToggleBtn: document.getElementById('theme-toggle-btn'),
+        customFoodsList: document.getElementById('custom-foods-list'),
+        exportBtn: document.getElementById('export-btn'),
+        importInput: document.getElementById('import-input'),
+        clearTodayBtn: document.getElementById('clear-today-btn'),
+        clearTodayLabel: document.getElementById('clear-today-label'),
+        toast: document.getElementById('toast'),
+        toastMessage: document.getElementById('toast-message'),
+        toastUndoBtn: document.getElementById('toast-undo-btn'),
+      };
+
+      // =========================================================================
+      // 4. DATE & 24-HOUR CYCLE UTILITIES
+      // =========================================================================
+      const DAYS_SHORT = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
+      const DAYS_LONG = ['Nedjelja', 'Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota'];
+      const MONTHS_SHORT = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+
+      function toDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateKey(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0);
+      }
+
+      function addDaysToKey(key, delta) {
+        const d = parseDateKey(key);
+        d.setDate(d.getDate() + delta);
+        return toDateKey(d);
+      }
+
+      /** Returns the active 24h cycle date key based on resetHour (0..6) */
+      function getCycleDateKey(now = new Date(), resetHour = state.resetHour) {
+        const d = new Date(now);
+        if (d.getHours() < resetHour) {
+          d.setDate(d.getDate() - 1);
+        }
+        return toDateKey(d);
+      }
+
+      /** Returns formatted countdown string to the next 24h reset */
+      function getCountdownText(now = new Date(), resetHour = state.resetHour) {
+        const next = new Date(now);
+        next.setHours(resetHour, 0, 0, 0);
+        if (next <= now) {
+          next.setDate(next.getDate() + 1);
+        }
+        const diffMs = Math.max(0, next - now);
+        const totalMin = Math.ceil(diffMs / 60000);
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (h === 0) return `Reset za ${m}m`;
+        return `Reset za ${h}h ${String(m).padStart(2, '0')}m`;
+      }
+
+      /** Returns array of 7 date keys ending with todayKey */
+      function getLast7Keys() {
+        const keys = [];
+        for (let i = 6; i >= 0; i--) {
+          keys.push(addDaysToKey(state.todayKey, -i));
+        }
+        return keys;
+      }
+
+      function formatTitleForKey(key) {
+        if (key === state.todayKey) return 'Danas';
+        if (key === addDaysToKey(state.todayKey, -1)) return 'Jučer';
+        const d = parseDateKey(key);
+        return `${DAYS_SHORT[d.getDay()]}, ${d.getDate()}. ${MONTHS_SHORT[d.getMonth()]}`;
+      }
+
+      function formatShortForKey(key) {
+        if (key === addDaysToKey(state.todayKey, -1)) return 'jučer';
+        const d = parseDateKey(key);
+        return `${DAYS_SHORT[d.getDay()]} ${d.getDate()}.`;
+      }
+
+      function formatHistoryLabel(key) {
+        if (key === state.todayKey) return 'Danas';
+        if (key === addDaysToKey(state.todayKey, -1)) return 'Jučer';
+        const d = parseDateKey(key);
+        return `${DAYS_LONG[d.getDay()]}, ${d.getDate()}. ${MONTHS_SHORT[d.getMonth()]}`;
+      }
+
+      function formatTimeNow() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      /** Remove Croatian diacritics and lowercase for fuzzy matching */
+      function normalize(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/đ/g, 'd')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function roundP(val) {
+        return Math.round(val * 10) / 10;
+      }
+
+      function roundK(val) {
+        return Math.round(val);
+      }
+
+      function getAllFoods() {
+        return [...state.customFoods, ...DEFAULT_FOODS];
+      }
+
+      function hasDistinctCooked(food) {
+        return Boolean(food && food.cooked && (food.cooked.p !== food.raw.p || food.cooked.k !== food.raw.k));
+      }
+
+      function getDayTotals(key) {
+        const list = state.logs[key] || [];
+        let p = 0;
+        let k = 0;
+        for (const item of list) {
+          p += Number(item.protein) || 0;
+          k += Number(item.kcal) || 0;
+        }
+        return { p: roundP(p), k: roundK(k), count: list.length };
+      }
+
+      // =========================================================================
+      // 5. PERSISTENCE
+      // =========================================================================
+      function loadData() {
+        try {
+          const logs = localStorage.getItem(KEYS.logs);
+          if (logs) state.logs = JSON.parse(logs);
+          const foods = localStorage.getItem(KEYS.foods);
+          if (foods) state.customFoods = JSON.parse(foods);
+          const goals = localStorage.getItem(KEYS.goals);
+          if (goals) state.goals = { ...state.goals, ...JSON.parse(goals) };
+          const theme = localStorage.getItem(KEYS.theme);
+          if (theme === 'light' || theme === 'dark') state.theme = theme;
+          const rh = localStorage.getItem(KEYS.resetHour);
+          if (rh !== null) {
+            const parsed = parseInt(rh, 10);
+            if (parsed >= 0 && parsed <= 6) state.resetHour = parsed;
+          }
+        } catch (err) {
+          console.error('Failed to load localStorage:', err);
+        }
+      }
+
+      function saveLogs() { try { localStorage.setItem(KEYS.logs, JSON.stringify(state.logs)); } catch (e) {} }
+      function saveCustomFoods() { try { localStorage.setItem(KEYS.foods, JSON.stringify(state.customFoods)); } catch (e) {} }
+      function saveGoals() { try { localStorage.setItem(KEYS.goals, JSON.stringify(state.goals)); } catch (e) {} }
+      function saveTheme() { try { localStorage.setItem(KEYS.theme, state.theme); } catch (e) {} }
+      function saveResetHour() { try { localStorage.setItem(KEYS.resetHour, String(state.resetHour)); } catch (e) {} }
+
+      // =========================================================================
+      // 6. SMART PARSING & MATCHING
+      // =========================================================================
+      function parseInput(rawText) {
+        const text = rawText.trim().replace(/\s+/g, ' ');
+        if (!text) return null;
+
+        let qty = null;
+        let unit = null;
+        let namePart = text;
+
+        const startMatch = text.match(/^(\d+(?:[.,]\d+)?)\s*(g|gr|grama|ml|kom|komada|mjerica|mjerice|x)?\s+(.+)$/i);
+        const endMatch = text.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(g|gr|grama|ml|kom|komada|mjerica|mjerice)?$/i);
+        const attachedEndMatch = text.match(/^(.+?)(\d+(?:[.,]\d+)?)(g|ml)$/i);
+
+        if (startMatch) {
+          qty = parseFloat(startMatch[1].replace(',', '.'));
+          unit = normalizeUnit(startMatch[2]);
+          namePart = startMatch[3].trim();
+        } else if (endMatch) {
+          namePart = endMatch[1].trim();
+          qty = parseFloat(endMatch[2].replace(',', '.'));
+          unit = normalizeUnit(endMatch[3]);
+        } else if (attachedEndMatch) {
+          namePart = attachedEndMatch[1].trim();
+          qty = parseFloat(attachedEndMatch[2].replace(',', '.'));
+          unit = normalizeUnit(attachedEndMatch[3]);
+        }
+
+        if (qty !== null && (isNaN(qty) || qty <= 0)) qty = null;
+        return { namePart, qty, unit };
+      }
+
+      function normalizeUnit(u) {
+        if (!u) return null;
+        const low = u.toLowerCase();
+        if (low === 'g' || low === 'gr' || low === 'grama') return 'g';
+        if (low === 'ml') return 'ml';
+        if (['kom', 'komada', 'mjerica', 'mjerice', 'x'].includes(low)) return 'kom';
+        return null;
+      }
+
+      function searchFoods(query) {
+        const q = normalize(query);
+        if (!q) return [];
+
+        const scored = [];
+        for (const food of getAllFoods()) {
+          const names = [food.name, ...(food.aliases || [])].map(normalize);
+          let bestScore = 0;
+
+          for (const n of names) {
+            if (n === q) bestScore = Math.max(bestScore, 100);
+            else if (n.startsWith(q)) bestScore = Math.max(bestScore, 80 - (n.length - q.length) * 0.5);
+            else if (n.includes(q)) bestScore = Math.max(bestScore, 50 - n.indexOf(q));
+          }
+
+          if (bestScore > 0) scored.push({ food, score: bestScore });
+        }
+
+        scored.sort((a, b) => b.score - a.score);
+        return scored.map(s => s.food);
+      }
+
+      function calculateEntry(food, qty, unit, prepState) {
+        const isPieceFood = Boolean(food.piece);
+        let usePiece = false;
+
+        if (unit === 'kom' && isPieceFood) usePiece = true;
+        else if (unit === 'g' || unit === 'ml') usePiece = false;
+        else if (isPieceFood && (qty === null || qty < 15)) usePiece = true;
+
+        let finalQty = qty;
+        let displayUnit = unit || 'g';
+
+        if (usePiece) {
+          if (finalQty === null) finalQty = 1;
+          displayUnit = food.piece.unit || 'kom';
+          return {
+            qty: finalQty,
+            unit: displayUnit,
+            isPiece: true,
+            prep: 'raw',
+            protein: roundP(food.piece.p * finalQty),
+            kcal: roundK(food.piece.k * finalQty),
+            label: formatEntryLabel(food.name, finalQty, displayUnit, true, food.piece.plural),
+          };
+        } else {
+          if (finalQty === null) finalQty = 100;
+          if (displayUnit === 'kom') displayUnit = 'g';
+          const effectivePrep = (prepState === 'cooked' && food.cooked) ? 'cooked' : 'raw';
+          const base = food[effectivePrep] || food.raw;
+          const factor = finalQty / 100;
+          return {
+            qty: finalQty,
+            unit: displayUnit,
+            isPiece: false,
+            prep: effectivePrep,
+            protein: roundP(base.p * factor),
+            kcal: roundK(base.k * factor),
+            label: formatEntryLabel(food.name, finalQty, displayUnit, false),
+          };
+        }
+      }
+
+      function formatEntryLabel(name, qty, unit, isPiece, plural) {
+        if (isPiece) {
+          if (unit === 'mjerica' || unit === 'šalica') return `${qty} ${name}`;
+          if (plural && qty > 1) return `${qty} ${plural}`;
+          return `${qty} ${name}`;
+        }
+        return `${name} ${qty}${unit}`;
+      }
+
+      // =========================================================================
+      // 7. 24-HOUR CYCLE CHECK & RENDERING
+      // =========================================================================
+      function checkCycleChange(shouldRender = true) {
+        const newToday = getCycleDateKey(new Date(), state.resetHour);
+        const wasOnToday = state.selectedKey === state.todayKey || !state.selectedKey;
+
+        if (newToday !== state.todayKey) {
+          state.todayKey = newToday;
+          if (wasOnToday) state.selectedKey = newToday;
+          if (shouldRender) render();
+        } else if (shouldRender) {
+          updateCountdown();
+        }
+      }
+
+      function updateCountdown() {
+        const isToday = state.selectedKey === state.todayKey;
+        el.resetCountdown.classList.toggle('hidden', !isToday);
+        el.backTodayBtn.classList.toggle('hidden', isToday);
+        if (isToday) {
+          el.resetCountdown.textContent = getCountdownText(new Date(), state.resetHour);
+        }
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        el.html.setAttribute('data-theme', state.theme);
+        el.themeMeta.setAttribute('content', isDark ? '#000000' : '#f2f2f7');
+        el.themeToggleBtn.classList.toggle('on', isDark);
+        el.themeToggleBtn.setAttribute('aria-checked', String(isDark));
+      }
+
+      function renderPrepToggle() {
+        const isRaw = state.prepState === 'raw';
+        el.toggleRaw.classList.toggle('active', isRaw);
+        el.toggleCooked.classList.toggle('active', !isRaw);
+      }
+
+      function renderWeekStrip() {
+        const keys = getLast7Keys();
+        el.weekStrip.innerHTML = keys.map(key => {
+          const d = parseDateKey(key);
+          const isActive = key === state.selectedKey;
+          const hasData = (state.logs[key] || []).length > 0;
+          return `
+            <button type="button" class="day-pill ${isActive ? 'active' : ''} ${hasData ? 'has-data' : ''}" data-day-key="${key}">
+              <span class="day-pill-name">${DAYS_SHORT[d.getDay()]}</span>
+              <span class="day-pill-num tabular">${d.getDate()}</span>
+              <span class="day-pill-dot"></span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function render() {
+        const key = state.selectedKey;
+        const isToday = key === state.todayKey;
+        const entries = state.logs[key] || [];
+
+        // Header & countdown
+        el.dateTitle.textContent = formatTitleForKey(key);
+        updateCountdown();
+
+        // Target day label when viewing a past day
+        if (isToday) {
+          el.targetDayTag.classList.add('hidden');
+          el.quickInput.placeholder = 'piletina 100g, 2 jaja, riza 150...';
+          el.emptyTitle.textContent = 'Ništa još upisano danas.';
+        } else {
+          const shortDay = formatShortForKey(key);
+          el.targetDayTag.textContent = `Dodaj u ${shortDay}`;
+          el.targetDayTag.classList.remove('hidden');
+          el.quickInput.placeholder = `Dodaj u ${shortDay}...`;
+          el.emptyTitle.textContent = `Nema unosa za ${shortDay}.`;
+        }
+
+        // 7-day strip
+        renderWeekStrip();
+
+        // Totals
+        const { p: totalP, k: totalK } = getDayTotals(key);
+        el.totalProtein.textContent = totalP;
+        el.totalKcal.textContent = totalK;
+        el.proteinGoalLabel.textContent = `/ ${state.goals.protein}g`;
+        el.kcalGoalLabel.textContent = `/ ${state.goals.kcal}`;
+
+        const pPct = Math.min(100, Math.max(0, (totalP / state.goals.protein) * 100));
+        const kPct = Math.min(100, Math.max(0, (totalK / state.goals.kcal) * 100));
+        el.proteinBar.style.width = `${pPct}%`;
+        el.kcalBar.style.width = `${kPct}%`;
+
+        const pDiff = roundP(state.goals.protein - totalP);
+        el.proteinRemaining.textContent = pDiff >= 0 ? `još ${pDiff}g` : `+${Math.abs(pDiff)}g preko cilja`;
+
+        const kDiff = roundK(state.goals.kcal - totalK);
+        el.kcalRemaining.textContent = kDiff >= 0 ? `još ${kDiff} kcal` : `+${Math.abs(kDiff)} kcal preko`;
+        el.kcalBar.classList.toggle('over', kDiff < 0);
+        el.kcalBar.classList.toggle('kcal', kDiff >= 0);
+
+        // Entries list
+        el.entryCount.textContent = entries.length > 0 ? `${entries.length}` : '';
+        el.emptyState.classList.toggle('hidden', entries.length > 0);
+
+        el.entriesList.innerHTML = '';
+        entries.forEach(entry => {
+          const li = document.createElement('li');
+          li.className = 'entry-wrap';
+
+          const canTogglePrep = Boolean(entry.foodSnapshot && !entry.isPiece && hasDistinctCooked(entry.foodSnapshot));
+          const prepPill = canTogglePrep
+            ? `<button type="button" class="prep-pill ${entry.prep === 'cooked' ? 'cooked' : ''}" data-action="toggle-prep" data-id="${entry.id}">${entry.prep === 'cooked' ? 'kuhano' : 'sirovo'}</button>`
+            : '';
+
+          const timeHtml = entry.time ? `<span class="entry-time tabular">${escapeHtml(entry.time)}</span>` : '';
+          const metaRow = (timeHtml || prepPill)
+            ? `<div class="entry-meta">${timeHtml}${prepPill}</div>`
+            : '';
+
+          li.innerHTML = `
+            <div class="entry-delete-bg">Obriši</div>
+            <div class="entry-card">
+              <div class="entry-info">
+                <div class="entry-line">
+                  <span class="entry-name">${escapeHtml(entry.label)}</span>
+                  <span class="entry-macros tabular">(${entry.protein}g P · ${entry.kcal} kcal)</span>
+                </div>
+                ${metaRow}
+              </div>
+              <button type="button" class="entry-remove-btn" data-action="delete" data-id="${entry.id}" aria-label="Obriši unos">
+                <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          `;
+
+          attachSwipeToDelete(li, entry.id);
+          el.entriesList.appendChild(li);
+        });
+      }
+
+      function renderHistoryModal() {
+        const keys = getLast7Keys().reverse(); // Today first
+        let sumP = 0;
+        let sumK = 0;
+
+        const rowsHtml = keys.map(key => {
+          const { p, k, count } = getDayTotals(key);
+          sumP += p;
+          sumK += k;
+          const pPct = Math.min(100, (p / state.goals.protein) * 100);
+          const kPct = Math.min(100, (k / state.goals.kcal) * 100);
+          const countLabel = count === 1 ? '1 unos' : `${count} unosa`;
+
+          return `
+            <button type="button" class="history-row" data-jump-key="${key}">
+              <div class="history-top">
+                <div>
+                  <span class="history-day">${escapeHtml(formatHistoryLabel(key))}</span>
+                  <span class="history-count tabular">${countLabel}</span>
+                </div>
+                <div class="history-nums tabular">
+                  <span class="p">${p}g P</span> · ${k} kcal
+                </div>
+              </div>
+              <div class="history-bars">
+                <div class="mini-track"><div class="mini-fill p" style="width:${pPct}%"></div></div>
+                <div class="mini-track"><div class="mini-fill k" style="width:${kPct}%"></div></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        el.avgProtein.textContent = `${roundP(sumP / 7)}g`;
+        el.avgKcal.textContent = `${roundK(sumK / 7)} kcal`;
+        el.historyList.innerHTML = rowsHtml;
+      }
+
+      function updateInputAssist() {
+        const val = el.quickInput.value;
+        el.clearInputBtn.classList.toggle('hidden', val.length === 0);
+
+        const parsed = parseInput(val);
+        if (!parsed || !parsed.namePart) {
+          el.livePreview.classList.add('hidden');
+          el.autocompleteList.classList.add('hidden');
+          return;
+        }
+
+        const matches = searchFoods(parsed.namePart);
+
+        if (matches.length > 0) {
+          const top = matches[0];
+          const calc = calculateEntry(top, parsed.qty, parsed.unit, state.prepState);
+          const prepText = (!calc.isPiece && hasDistinctCooked(top))
+            ? (calc.prep === 'cooked' ? ' · kuhano' : ' · sirovo')
+            : '';
+          el.previewText.textContent = `${calc.label} (${calc.protein}g P · ~${calc.kcal} kcal)${prepText}`;
+          el.previewHint.textContent = 'Enter';
+          el.livePreview.classList.remove('hidden');
+
+          el.autocompleteList.innerHTML = matches.slice(0, 5).map(food => {
+            const c = calculateEntry(food, parsed.qty, parsed.unit, state.prepState);
+            const hint = (!c.isPiece && hasDistinctCooked(food)) ? ` · ${c.prep === 'cooked' ? 'kuh.' : 'sir.'}` : '';
+            return `
+              <button type="button" class="ac-item" data-food-id="${food.id}">
+                <span class="ac-name">${escapeHtml(food.name)}</span>
+                <span class="ac-meta tabular">${c.protein}g P · ${c.kcal} kcal${hint}</span>
+              </button>
+            `;
+          }).join('');
+          el.autocompleteList.classList.remove('hidden');
+        } else {
+          el.previewText.textContent = `“${parsed.namePart}” nije u bazi`;
+          el.previewHint.textContent = 'Dodaj';
+          el.livePreview.classList.remove('hidden');
+          el.autocompleteList.classList.add('hidden');
+        }
+      }
+
+      function renderCustomFoodsSettings() {
+        if (state.customFoods.length === 0) {
+          el.customFoodsList.innerHTML = `<p class="custom-food-empty">Nemaš još spremljenih namirnica.</p>`;
+          return;
+        }
+
+        el.customFoodsList.innerHTML = state.customFoods.map(f => `
+          <div class="row-item">
+            <div style="min-width:0;">
+              <div>${escapeHtml(f.name)}</div>
+              <div class="custom-food-sub tabular">${f.raw.p}g P · ${f.raw.k} kcal / 100g</div>
+            </div>
+            <button type="button" class="entry-remove-btn" data-delete-food="${f.id}" aria-label="Obriši namirnicu">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // =========================================================================
+      // 8. ACTIONS
+      // =========================================================================
+      function addEntry(entryData) {
+        const key = state.selectedKey;
+        if (!state.logs[key]) state.logs[key] = [];
+        state.logs[key].unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          time: formatTimeNow(),
+          ...entryData,
+        });
+        saveLogs();
+        render();
+      }
+
+      function deleteEntry(id) {
+        const key = state.selectedKey;
+        const list = state.logs[key] || [];
+        const idx = list.findIndex(e => e.id === id);
+        if (idx === -1) return;
+
+        const [removed] = list.splice(idx, 1);
+        state.lastDeleted = { dateKey: key, entry: removed, index: idx };
+        saveLogs();
+        render();
+        showToast('Unos obrisan', true);
+      }
+
+      function toggleEntryPrep(id) {
+        const list = state.logs[state.selectedKey] || [];
+        const entry = list.find(e => e.id === id);
+        if (!entry || !entry.foodSnapshot || entry.isPiece) return;
+
+        const nextPrep = entry.prep === 'cooked' ? 'raw' : 'cooked';
+        const calc = calculateEntry(entry.foodSnapshot, entry.qty, entry.unit, nextPrep);
+        entry.prep = calc.prep;
+        entry.protein = calc.protein;
+        entry.kcal = calc.kcal;
+        saveLogs();
+        render();
+      }
+
+      function commitFood(food, qty, unit) {
+        const calc = calculateEntry(food, qty, unit, state.prepState);
+        addEntry({
+          label: calc.label,
+          protein: calc.protein,
+          kcal: calc.kcal,
+          qty: calc.qty,
+          unit: calc.unit,
+          isPiece: calc.isPiece,
+          prep: calc.prep,
+          foodSnapshot: {
+            name: food.name,
+            raw: food.raw,
+            cooked: food.cooked || food.raw,
+            piece: food.piece || null,
+          },
+        });
+        el.quickInput.value = '';
+        updateInputAssist();
+      }
+
+      let toastTimer = null;
+      function showToast(message, withUndo = false) {
+        clearTimeout(toastTimer);
+        el.toastMessage.textContent = message;
+        el.toastUndoBtn.classList.toggle('hidden', !withUndo);
+        el.toast.classList.add('show');
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3500);
+      }
+
+      function openModal(modal) {
+        modal.classList.remove('hidden');
+      }
+
+      function closeAllModals() {
+        [el.historyModal, el.customFoodModal, el.manualModal, el.settingsModal].forEach(m => m.classList.add('hidden'));
+        state.confirmClear = false;
+        el.clearTodayLabel.textContent = 'Resetiraj današnje unose';
+      }
+
+      // =========================================================================
+      // 9. TOUCH SWIPE-TO-DELETE
+      // =========================================================================
+      function attachSwipeToDelete(li, entryId) {
+        const card = li.querySelector('.entry-card');
+        let startX = 0;
+        let currentX = 0;
+        let swiping = false;
+
+        card.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          currentX = 0;
+          swiping = true;
+          card.classList.add('swiping');
+        }, { passive: true });
+
+        card.addEventListener('touchmove', e => {
+          if (!swiping) return;
+          const dx = e.touches[0].clientX - startX;
+          if (dx < 0) {
+            currentX = Math.max(-110, dx);
+            card.style.transform = `translateX(${currentX}px)`;
+          }
+        }, { passive: true });
+
+        card.addEventListener('touchend', () => {
+          if (!swiping) return;
+          swiping = false;
+          card.classList.remove('swiping');
+          if (currentX < -70) {
+            card.style.transform = 'translateX(-100%)';
+            setTimeout(() => deleteEntry(entryId), 150);
+          } else {
+            card.style.transform = 'translateX(0)';
+          }
+        });
+      }
+
+      // =========================================================================
+      // 10. EVENT LISTENERS
+      // =========================================================================
+      el.weekStrip.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-day-key]');
+        if (!btn) return;
+        state.selectedKey = btn.dataset.dayKey;
+        render();
+      });
+
+      el.backTodayBtn.addEventListener('click', () => {
+        state.selectedKey = state.todayKey;
+        render();
+      });
+
+      el.openHistoryBtn.addEventListener('click', () => {
+        renderHistoryModal();
+        openModal(el.historyModal);
+      });
+
+      el.historyList.addEventListener('click', e => {
+        const row = e.target.closest('button[data-jump-key]');
+        if (!row) return;
+        state.selectedKey = row.dataset.jumpKey;
+        closeAllModals();
+        render();
+      });
+
+      el.toggleRaw.addEventListener('click', () => {
+        state.prepState = 'raw';
+        renderPrepToggle();
+        updateInputAssist();
+      });
+
+      el.toggleCooked.addEventListener('click', () => {
+        state.prepState = 'cooked';
+        renderPrepToggle();
+        updateInputAssist();
+      });
+
+      el.quickInput.addEventListener('input', updateInputAssist);
+      el.clearInputBtn.addEventListener('click', () => {
+        el.quickInput.value = '';
+        updateInputAssist();
+        el.quickInput.focus();
+      });
+
+      el.autocompleteList.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-food-id]');
+        if (!btn) return;
+        const food = getAllFoods().find(f => f.id === btn.dataset.foodId);
+        if (!food) return;
+        const parsed = parseInput(el.quickInput.value);
+        commitFood(food, parsed ? parsed.qty : null, parsed ? parsed.unit : null);
+        el.quickInput.focus();
+      });
+
+      document.addEventListener('click', e => {
+        const chip = e.target.closest('.example-chip');
+        if (!chip) return;
+        el.quickInput.value = chip.dataset.example;
+        updateInputAssist();
+        el.quickInput.focus();
+      });
+
+      el.quickAddForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const raw = el.quickInput.value.trim();
+
+        if (!raw) {
+          el.manualForm.reset();
+          openModal(el.manualModal);
+          setTimeout(() => el.mName.focus(), 100);
+          return;
+        }
+
+        const parsed = parseInput(raw);
+        if (!parsed || !parsed.namePart) return;
+
+        const matches = searchFoods(parsed.namePart);
+        if (matches.length > 0) {
+          commitFood(matches[0], parsed.qty, parsed.unit);
+        } else {
+          state.pendingCustom = {
+            name: parsed.namePart,
+            qty: parsed.qty || 100,
+            unit: parsed.unit === 'ml' ? 'ml' : 'g',
+          };
+          el.customFoodForm.reset();
+          el.cfName.value = parsed.namePart;
+          el.cfSaveDb.checked = true;
+          el.cfCookedFields.classList.add('hidden');
+          el.customFoodSubtitle.textContent = `Dodat će se ${state.pendingCustom.qty}${state.pendingCustom.unit}`;
+          el.autocompleteList.classList.add('hidden');
+          openModal(el.customFoodModal);
+          setTimeout(() => el.cfProtein.focus(), 100);
+        }
+      });
+
+      el.cfToggleCooked.addEventListener('click', () => {
+        el.cfCookedFields.classList.toggle('hidden');
+      });
+
+      el.customFoodForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = el.cfName.value.trim();
+        const p = parseFloat(el.cfProtein.value);
+        const k = parseFloat(el.cfKcal.value);
+        if (!name || isNaN(p) || isNaN(k)) return;
+
+        const cp = parseFloat(el.cfCookedProtein.value);
+        const ck = parseFloat(el.cfCookedKcal.value);
+        const cooked = (!isNaN(cp) && !isNaN(ck)) ? { p: cp, k: ck } : { p, k };
+
+        const newFood = {
+          id: `custom_${Date.now()}`,
+          name,
+          aliases: [],
+          raw: { p, k },
+          cooked,
+        };
+
+        if (el.cfSaveDb.checked) {
+          state.customFoods.unshift(newFood);
+          saveCustomFoods();
+        }
+
+        const pending = state.pendingCustom || { qty: 100, unit: 'g' };
+        commitFood(newFood, pending.qty, pending.unit);
+        state.pendingCustom = null;
+        closeAllModals();
+        showToast(el.cfSaveDb.checked ? 'Spremljeno u bazu' : 'Dodano');
+      });
+
+      el.openManualBtn.addEventListener('click', () => {
+        el.manualForm.reset();
+        openModal(el.manualModal);
+        setTimeout(() => el.mName.focus(), 100);
+      });
+
+      el.manualForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = el.mName.value.trim();
+        const p = roundP(parseFloat(el.mProtein.value) || 0);
+        const k = roundK(parseFloat(el.mKcal.value) || 0);
+        if (!name) return;
+
+        addEntry({
+          label: name,
+          protein: p,
+          kcal: k,
+          qty: 1,
+          unit: 'porcija',
+          isPiece: true,
+          prep: 'raw',
+          foodSnapshot: null,
+        });
+        closeAllModals();
+      });
+
+      el.entriesList.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'delete') deleteEntry(id);
+        if (action === 'toggle-prep') toggleEntryPrep(id);
+      });
+
+      el.toastUndoBtn.addEventListener('click', () => {
+        if (!state.lastDeleted) return;
+        const { dateKey, entry, index } = state.lastDeleted;
+        if (!state.logs[dateKey]) state.logs[dateKey] = [];
+        state.logs[dateKey].splice(index, 0, entry);
+        state.lastDeleted = null;
+        saveLogs();
+        render();
+        el.toast.classList.remove('show');
+      });
+
+      // Settings
+      el.openSettingsBtn.addEventListener('click', () => {
+        el.goalProteinInput.value = state.goals.protein;
+        el.goalKcalInput.value = state.goals.kcal;
+        el.resetHourSelect.value = String(state.resetHour);
+        renderCustomFoodsSettings();
+        openModal(el.settingsModal);
+      });
+
+      el.goalProteinInput.addEventListener('change', () => {
+        const v = parseInt(el.goalProteinInput.value, 10);
+        if (v > 0) {
+          state.goals.protein = v;
+          saveGoals();
+          render();
+        }
+      });
+
+      el.goalKcalInput.addEventListener('change', () => {
+        const v = parseInt(el.goalKcalInput.value, 10);
+        if (v > 0) {
+          state.goals.kcal = v;
+          saveGoals();
+          render();
+        }
+      });
+
+      el.resetHourSelect.addEventListener('change', () => {
+        const v = parseInt(el.resetHourSelect.value, 10);
+        if (v >= 0 && v <= 6) {
+          state.resetHour = v;
+          saveResetHour();
+          checkCycleChange(false);
+          render();
+          showToast(`Reset postavljen na ${String(v).padStart(2, '0')}:00`);
+        }
+      });
+
+      el.themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveTheme();
+      });
+
+      el.customFoodsList.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-delete-food]');
+        if (!btn) return;
+        state.customFoods = state.customFoods.filter(f => f.id !== btn.dataset.deleteFood);
+        saveCustomFoods();
+        renderCustomFoodsSettings();
+        showToast('Namirnica obrisana');
+      });
+
+      el.exportBtn.addEventListener('click', () => {
+        try {
+          const payload = JSON.stringify({
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            goals: state.goals,
+            resetHour: state.resetHour,
+            customFoods: state.customFoods,
+            logs: state.logs,
+          }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `gram-backup-${state.todayKey}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup preuzet');
+        } catch (err) {
+          showToast('Greška pri izvozu');
+        }
+      });
+
+      el.importInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (data.logs && typeof data.logs === 'object') state.logs = data.logs;
+            if (Array.isArray(data.customFoods)) state.customFoods = data.customFoods;
+            if (data.goals && typeof data.goals === 'object') state.goals = { ...state.goals, ...data.goals };
+            if (typeof data.resetHour === 'number' && data.resetHour >= 0 && data.resetHour <= 6) {
+              state.resetHour = data.resetHour;
+              saveResetHour();
+            }
+            saveLogs();
+            saveCustomFoods();
+            saveGoals();
+            checkCycleChange(false);
+            render();
+            renderCustomFoodsSettings();
+            el.goalProteinInput.value = state.goals.protein;
+            el.goalKcalInput.value = state.goals.kcal;
+            el.resetHourSelect.value = String(state.resetHour);
+            showToast('Podaci uvezeni');
+          } catch (err) {
+            showToast('Neispravna JSON datoteka');
+          }
+          el.importInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      el.clearTodayBtn.addEventListener('click', () => {
+        if (!state.confirmClear) {
+          state.confirmClear = true;
+          el.clearTodayLabel.textContent = 'Klikni ponovno za potvrdu';
+          return;
+        }
+        state.logs[state.todayKey] = [];
+        saveLogs();
+        render();
+        closeAllModals();
+        showToast('Današnji unosi resetirani');
+      });
+
+      document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', closeAllModals));
+      [el.historyModal, el.customFoodModal, el.manualModal, el.settingsModal].forEach(modal => {
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      // Automatic 24h cycle monitoring
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkCycleChange(true);
+      });
+      setInterval(() => checkCycleChange(true), 30000);
+
+      // =========================================================================
+      // 11. INIT
+      // =========================================================================
+      loadData();
+      state.todayKey = getCycleDateKey(new Date(), state.resetHour);
+      state.selectedKey = state.todayKey;
+      applyTheme();
+      renderPrepToggle();
+      render();
+    })();
+  </script>
+</body>
+</html>
