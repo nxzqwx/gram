@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Gram</title>
 
-  <!-- iOS Native PWA Meta Tags -->
+  <!-- iOS & Android Native PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gram" />
   <meta name="theme-color" content="#000000" id="theme-color-meta" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Gram%22%2C%22short_name%22%3A%22Gram%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%7D" />
 
-  <!-- Inline SVG App Icon (URL-encoded, zero external requests) -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23000000'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%231c1c1e' stroke-width='14'/%3E%3Cpath d='M90 36 A54 54 0 1 1 36 90' fill='none' stroke='%2334d399' stroke-width='14' stroke-linecap='round'/%3E%3Ctext x='90' y='105' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='44' font-weight='700' fill='%23ffffff' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E" />
+  <!-- Inline PNG App Icon for iOS Home Screen (180x180, zero external requests) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='-apple-system,sans-serif' font-size='32' font-weight='700' fill='%2334d399' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E" />
 
   <style>
@@ -429,7 +431,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2.6rem 1.25rem;
+      padding: 2.2rem 1.25rem;
       border-radius: 22px;
       border: 1px dashed var(--border-strong);
     }
@@ -453,6 +455,35 @@
       text-underline-offset: 3px;
     }
 
+    .empty-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .shortcut-pill {
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .shortcut-pill.primary {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .shortcut-pill:active {
+      transform: scale(0.95);
+    }
+
     .entries-list {
       display: flex;
       flex-direction: column;
@@ -469,6 +500,9 @@
       border-radius: 16px;
       overflow: hidden;
       background: var(--danger);
+    }
+
+    .entry-wrap.is-new {
       animation: fadeSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -497,6 +531,7 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
+      touch-action: pan-y;
     }
 
     .entry-card.swiping {
@@ -506,6 +541,7 @@
     .entry-info {
       min-width: 0;
       flex: 1;
+      cursor: pointer;
     }
 
     .entry-line {
@@ -627,7 +663,7 @@
       transition: background-color 0.12s ease;
     }
 
-    .ac-item:hover, .ac-item:active {
+    .ac-item:hover, .ac-item:active, .ac-item.selected {
       background: var(--surface-2);
     }
 
@@ -651,12 +687,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      width: 100%;
       margin-bottom: 0.45rem;
       padding: 0.34rem 0.7rem;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       font-size: 0.76rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .preview-pill:active {
+      transform: scale(0.99);
     }
 
     .preview-text {
@@ -817,6 +861,7 @@
       display: flex;
       align-items: center;
       gap: 0.7rem;
+      max-width: calc(100vw - 2rem);
       padding: 0.58rem 0.95rem;
       border-radius: 999px;
       background: #1c1c1e;
@@ -840,6 +885,7 @@
     .toast-undo {
       color: #34d399;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     /* =========================================================================
@@ -911,6 +957,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .close-btn svg {
@@ -945,7 +992,7 @@
       border-radius: 13px;
       background: var(--surface-2);
       border: 1px solid transparent;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--text);
     }
@@ -1082,7 +1129,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.6rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.45rem;
     }
 
     .avg-card {
@@ -1109,6 +1156,13 @@
 
     .avg-val.protein {
       color: var(--accent);
+    }
+
+    .avg-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      padding: 0 0.2rem;
     }
 
     .history-row {
@@ -1274,6 +1328,7 @@
         <p class="empty-sub">
           Npr. upiši: <button type="button" class="example-chip" data-example="piletina 100g">piletina 100g</button>
         </p>
+        <div id="empty-shortcuts" class="empty-shortcuts hidden"></div>
       </div>
 
       <ul id="entries-list" class="entries-list"></ul>
@@ -1286,15 +1341,15 @@
     </div>
 
     <!-- ==================== STICKY BOTTOM INPUT BAR ==================== -->
-    <div class="bottom-bar">
+    <div id="bottom-bar" class="bottom-bar">
       <!-- Autocomplete Dropdown -->
       <div id="autocomplete-list" class="autocomplete hidden"></div>
 
-      <!-- Live Preview Pill -->
-      <div id="live-preview" class="preview-pill hidden">
+      <!-- Live Preview Pill (clickable) -->
+      <button id="live-preview" type="button" class="preview-pill hidden">
         <span id="preview-text" class="preview-text tabular"></span>
         <span id="preview-hint" class="preview-hint">Enter</span>
-      </div>
+      </button>
 
       <!-- Sirovo / Kuhano Toggle + Manual Entry -->
       <div class="controls-row">
@@ -1318,7 +1373,7 @@
             class="quick-input"
             inputmode="text"
             enterkeyhint="done"
-            placeholder="piletina 100g, 2 jaja, riza 150..."
+            placeholder="piletina 100g, 2 jaja, 2dl mlijeka..."
           />
           <button id="clear-input-btn" type="button" class="clear-btn hidden" aria-label="Očisti">
             <svg fill="currentColor" viewBox="0 0 20 20">
@@ -1358,8 +1413,58 @@
             <div id="avg-kcal" class="avg-val tabular">0 kcal</div>
           </div>
         </div>
+        <p id="avg-note" class="avg-note"></p>
 
         <div id="history-list" class="group-card"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: EDIT ENTRY ==================== -->
+    <div id="edit-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <h3 class="modal-title">Uredi unos</h3>
+            <p id="edit-subtitle" class="modal-sub"></p>
+          </div>
+          <button type="button" class="close-btn close-modal" aria-label="Zatvori">
+            <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="edit-form" class="form-stack">
+          <div id="edit-qty-wrap">
+            <label class="field-label" for="e-qty" id="e-qty-label">Količina (g)</label>
+            <input id="e-qty" type="number" step="any" min="0.1" class="field-input tabular" />
+          </div>
+
+          <div id="edit-prep-wrap" class="hidden">
+            <label class="field-label">Stanje</label>
+            <div class="segmented" style="width: 100%;">
+              <button id="e-prep-raw" type="button" class="seg-btn active" style="flex:1;">Sirovo</button>
+              <button id="e-prep-cooked" type="button" class="seg-btn" style="flex:1;">Kuhano</button>
+            </div>
+          </div>
+
+          <div id="edit-manual-wrap" class="form-stack hidden">
+            <div>
+              <label class="field-label" for="e-name">Opis obroka</label>
+              <input id="e-name" type="text" class="field-input" />
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="e-protein">Proteini (g)</label>
+                <input id="e-protein" type="number" step="0.1" min="0" class="field-input tabular" />
+              </div>
+              <div>
+                <label class="field-label" for="e-kcal">Kalorije (kcal)</label>
+                <input id="e-kcal" type="number" step="1" min="0" class="field-input tabular" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Spremi promjene</button>
+        </form>
       </div>
     </div>
 
@@ -1541,7 +1646,7 @@
       'use strict';
 
       // =========================================================================
-      // 1. BUILT-IN FOOD DATABASE (40 common foods, Croatian & English aliases)
+      // 1. BUILT-IN FOOD DATABASE (common foods, Croatian & English aliases)
       // =========================================================================
       const DEFAULT_FOODS = [
         { id: 'piletina', name: 'pileća prsa', aliases: ['piletina', 'pileca prsa', 'chicken', 'chicken breast', 'piletina prsa'], raw: { p: 23, k: 110 }, cooked: { p: 31, k: 165 } },
@@ -1554,7 +1659,7 @@
         { id: 'skyr', name: 'skyr', aliases: [], raw: { p: 11, k: 63 }, cooked: { p: 11, k: 63 } },
         { id: 'grcki_jogurt', name: 'grčki jogurt 0%', aliases: ['greek yogurt', 'jogurt', 'grcki jogurt', 'grcki jogurt 0'], raw: { p: 10, k: 57 }, cooked: { p: 10, k: 57 } },
         { id: 'grcki_jogurt_2', name: 'grčki jogurt 2%', aliases: ['greek yogurt 2', 'jogurt 2', 'grcki jogurt 2'], raw: { p: 9, k: 73 }, cooked: { p: 9, k: 73 } },
-        { id: 'mlijeko', name: 'mlijeko', aliases: ['milk'], raw: { p: 3.3, k: 50 }, cooked: { p: 3.3, k: 50 } },
+        { id: 'mlijeko', name: 'mlijeko', aliases: ['mlijeka', 'milk'], raw: { p: 3.3, k: 50 }, cooked: { p: 3.3, k: 50 } },
         { id: 'gauda', name: 'sir gauda', aliases: ['gauda', 'gouda', 'sir', 'cheese', 'edamer'], raw: { p: 25, k: 356 }, cooked: { p: 25, k: 356 } },
         { id: 'mozzarella', name: 'mozzarella', aliases: ['mocarela'], raw: { p: 18, k: 280 }, cooked: { p: 18, k: 280 } },
         { id: 'riza', name: 'riža', aliases: ['rice', 'bijela riza', 'basmati'], raw: { p: 7, k: 360 }, cooked: { p: 2.7, k: 130 } },
@@ -1613,8 +1718,13 @@
         goals: { protein: 160, kcal: 2200 },
         theme: 'dark',
         pendingCustom: null,
-        lastDeleted: null,
+        editingEntryId: null,
+        editingPrep: 'raw',
+        lastAddedId: null,
+        lastDeleted: null,  // { type: 'entry', dateKey, entry, index } | { type: 'day', dateKey, entries }
         confirmClear: false,
+        acMatches: [],
+        acIndex: -1,
       };
 
       // =========================================================================
@@ -1638,7 +1748,9 @@
         entryCount: document.getElementById('entry-count'),
         emptyState: document.getElementById('empty-state'),
         emptyTitle: document.getElementById('empty-title'),
+        emptyShortcuts: document.getElementById('empty-shortcuts'),
         entriesList: document.getElementById('entries-list'),
+        bottomBar: document.getElementById('bottom-bar'),
         autocompleteList: document.getElementById('autocomplete-list'),
         livePreview: document.getElementById('live-preview'),
         previewText: document.getElementById('preview-text'),
@@ -1655,7 +1767,21 @@
         historyModal: document.getElementById('history-modal'),
         avgProtein: document.getElementById('avg-protein'),
         avgKcal: document.getElementById('avg-kcal'),
+        avgNote: document.getElementById('avg-note'),
         historyList: document.getElementById('history-list'),
+        editModal: document.getElementById('edit-modal'),
+        editForm: document.getElementById('edit-form'),
+        editSubtitle: document.getElementById('edit-subtitle'),
+        editQtyWrap: document.getElementById('edit-qty-wrap'),
+        eQtyLabel: document.getElementById('e-qty-label'),
+        eQty: document.getElementById('e-qty'),
+        editPrepWrap: document.getElementById('edit-prep-wrap'),
+        ePrepRaw: document.getElementById('e-prep-raw'),
+        ePrepCooked: document.getElementById('e-prep-cooked'),
+        editManualWrap: document.getElementById('edit-manual-wrap'),
+        eName: document.getElementById('e-name'),
+        eProtein: document.getElementById('e-protein'),
+        eKcal: document.getElementById('e-kcal'),
         customFoodModal: document.getElementById('custom-food-modal'),
         customFoodForm: document.getElementById('custom-food-form'),
         customFoodSubtitle: document.getElementById('custom-food-subtitle'),
@@ -1687,6 +1813,8 @@
         toastUndoBtn: document.getElementById('toast-undo-btn'),
       };
 
+      const ALL_MODALS = [el.historyModal, el.editModal, el.customFoodModal, el.manualModal, el.settingsModal];
+
       // =========================================================================
       // 4. DATE & 24-HOUR CYCLE UTILITIES
       // =========================================================================
@@ -1712,7 +1840,6 @@
         return toDateKey(d);
       }
 
-      /** Returns the active 24h cycle date key based on resetHour (0..6) */
       function getCycleDateKey(now = new Date(), resetHour = state.resetHour) {
         const d = new Date(now);
         if (d.getHours() < resetHour) {
@@ -1721,7 +1848,6 @@
         return toDateKey(d);
       }
 
-      /** Returns formatted countdown string to the next 24h reset */
       function getCountdownText(now = new Date(), resetHour = state.resetHour) {
         const next = new Date(now);
         next.setHours(resetHour, 0, 0, 0);
@@ -1736,7 +1862,6 @@
         return `Reset za ${h}h ${String(m).padStart(2, '0')}m`;
       }
 
-      /** Returns array of 7 date keys ending with todayKey */
       function getLast7Keys() {
         const keys = [];
         for (let i = 6; i >= 0; i--) {
@@ -1770,7 +1895,10 @@
         return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       }
 
-      /** Remove Croatian diacritics and lowercase for fuzzy matching */
+      function formatUnosCount(n) {
+        return (n % 10 === 1 && n % 100 !== 11) ? `${n} unos` : `${n} unosa`;
+      }
+
       function normalize(str) {
         return String(str || '')
           .toLowerCase()
@@ -1806,7 +1934,7 @@
       }
 
       function getDayTotals(key) {
-        const list = state.logs[key] || [];
+        const list = Array.isArray(state.logs[key]) ? state.logs[key] : [];
         let p = 0;
         let k = 0;
         for (const item of list) {
@@ -1816,17 +1944,57 @@
         return { p: roundP(p), k: roundK(k), count: list.length };
       }
 
+      function getRecentEntries(limit = 4) {
+        const seen = new Set();
+        const recent = [];
+        const sortedKeys = Object.keys(state.logs).sort().reverse();
+        for (const k of sortedKeys) {
+          if (k === state.selectedKey) continue;
+          const list = Array.isArray(state.logs[k]) ? state.logs[k] : [];
+          for (const item of list) {
+            if (!item || !item.label) continue;
+            const norm = normalize(item.label);
+            if (seen.has(norm)) continue;
+            seen.add(norm);
+            recent.push(item);
+            if (recent.length >= limit) return recent;
+          }
+        }
+        return recent;
+      }
+
       // =========================================================================
-      // 5. PERSISTENCE
+      // 5. PERSISTENCE (with surfaced write errors)
       // =========================================================================
+      function safeSetItem(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (err) {
+          console.error('localStorage write failed:', err);
+          showToast('Greška pri spremanju (memorija puna ili blokirana)');
+        }
+      }
+
       function loadData() {
         try {
           const logs = localStorage.getItem(KEYS.logs);
-          if (logs) state.logs = JSON.parse(logs);
+          if (logs) {
+            const parsed = JSON.parse(logs);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) state.logs = parsed;
+          }
           const foods = localStorage.getItem(KEYS.foods);
-          if (foods) state.customFoods = JSON.parse(foods);
+          if (foods) {
+            const parsed = JSON.parse(foods);
+            if (Array.isArray(parsed)) state.customFoods = parsed;
+          }
           const goals = localStorage.getItem(KEYS.goals);
-          if (goals) state.goals = { ...state.goals, ...JSON.parse(goals) };
+          if (goals) {
+            const parsed = JSON.parse(goals);
+            if (parsed && typeof parsed === 'object') {
+              if (Number.isFinite(parsed.protein) && parsed.protein > 0) state.goals.protein = parsed.protein;
+              if (Number.isFinite(parsed.kcal) && parsed.kcal > 0) state.goals.kcal = parsed.kcal;
+            }
+          }
           const theme = localStorage.getItem(KEYS.theme);
           if (theme === 'light' || theme === 'dark') state.theme = theme;
           const rh = localStorage.getItem(KEYS.resetHour);
@@ -1839,52 +2007,73 @@
         }
       }
 
-      function saveLogs() { try { localStorage.setItem(KEYS.logs, JSON.stringify(state.logs)); } catch (e) {} }
-      function saveCustomFoods() { try { localStorage.setItem(KEYS.foods, JSON.stringify(state.customFoods)); } catch (e) {} }
-      function saveGoals() { try { localStorage.setItem(KEYS.goals, JSON.stringify(state.goals)); } catch (e) {} }
-      function saveTheme() { try { localStorage.setItem(KEYS.theme, state.theme); } catch (e) {} }
-      function saveResetHour() { try { localStorage.setItem(KEYS.resetHour, String(state.resetHour)); } catch (e) {} }
+      function saveLogs() { safeSetItem(KEYS.logs, JSON.stringify(state.logs)); }
+      function saveCustomFoods() { safeSetItem(KEYS.foods, JSON.stringify(state.customFoods)); }
+      function saveGoals() { safeSetItem(KEYS.goals, JSON.stringify(state.goals)); }
+      function saveTheme() { safeSetItem(KEYS.theme, state.theme); }
+      function saveResetHour() { safeSetItem(KEYS.resetHour, String(state.resetHour)); }
 
       // =========================================================================
       // 6. SMART PARSING & MATCHING
       // =========================================================================
+      function hasExactFoodMatch(rawText) {
+        const q = normalize(rawText);
+        if (!q) return false;
+        for (const food of getAllFoods()) {
+          if (normalize(food.name) === q) return true;
+          if (Array.isArray(food.aliases) && food.aliases.some(a => normalize(a) === q)) return true;
+        }
+        return false;
+      }
+
       function parseInput(rawText) {
         const text = rawText.trim().replace(/\s+/g, ' ');
         if (!text) return null;
 
+        // Match exact full-string food names/aliases BEFORE stripping trailing numbers
+        // (e.g., "grcki jogurt 2" should not parse as 2g of "grcki jogurt")
+        if (hasExactFoodMatch(text)) {
+          return { namePart: text, qty: null, unit: null };
+        }
+
         let qty = null;
-        let unit = null;
+        let rawUnit = null;
         let namePart = text;
 
-        const startMatch = text.match(/^(\d+(?:[.,]\d+)?)\s*(g|gr|grama|ml|kom|komada|mjerica|mjerice|x)?\s+(.+)$/i);
-        const endMatch = text.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(g|gr|grama|ml|kom|komada|mjerica|mjerice)?$/i);
-        const attachedEndMatch = text.match(/^(.+?)(\d+(?:[.,]\d+)?)(g|ml)$/i);
+        const startMatch = text.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|gr|grama|l|litra|litre|dl|dcl|ml|kom|komada|mjerica|mjerice|x)?\s+(.+)$/i);
+        const endMatch = text.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(kg|g|gr|grama|l|litra|litre|dl|dcl|ml|kom|komada|mjerica|mjerice)?$/i);
+        const attachedEndMatch = text.match(/^(.+?)(\d+(?:[.,]\d+)?)(kg|g|l|dl|dcl|ml)$/i);
 
         if (startMatch) {
           qty = parseFloat(startMatch[1].replace(',', '.'));
-          unit = normalizeUnit(startMatch[2]);
+          rawUnit = startMatch[2] || null;
           namePart = startMatch[3].trim();
         } else if (endMatch) {
           namePart = endMatch[1].trim();
           qty = parseFloat(endMatch[2].replace(',', '.'));
-          unit = normalizeUnit(endMatch[3]);
+          rawUnit = endMatch[3] || null;
         } else if (attachedEndMatch) {
           namePart = attachedEndMatch[1].trim();
           qty = parseFloat(attachedEndMatch[2].replace(',', '.'));
-          unit = normalizeUnit(attachedEndMatch[3]);
+          rawUnit = attachedEndMatch[3] || null;
         }
 
         if (qty !== null && (isNaN(qty) || qty <= 0)) qty = null;
-        return { namePart, qty, unit };
+
+        const normalized = normalizeUnitAndQty(rawUnit, qty);
+        return { namePart, qty: normalized.qty, unit: normalized.unit };
       }
 
-      function normalizeUnit(u) {
-        if (!u) return null;
+      function normalizeUnitAndQty(u, qty) {
+        if (!u) return { unit: null, qty };
         const low = u.toLowerCase();
-        if (low === 'g' || low === 'gr' || low === 'grama') return 'g';
-        if (low === 'ml') return 'ml';
-        if (['kom', 'komada', 'mjerica', 'mjerice', 'x'].includes(low)) return 'kom';
-        return null;
+        if (low === 'kg') return { unit: 'g', qty: qty !== null ? roundP(qty * 1000) : null };
+        if (low === 'g' || low === 'gr' || low === 'grama') return { unit: 'g', qty };
+        if (low === 'l' || low === 'litra' || low === 'litre') return { unit: 'ml', qty: qty !== null ? roundP(qty * 1000) : null };
+        if (low === 'dl' || low === 'dcl') return { unit: 'ml', qty: qty !== null ? roundP(qty * 100) : null };
+        if (low === 'ml') return { unit: 'ml', qty };
+        if (['kom', 'komada', 'mjerica', 'mjerice', 'x'].includes(low)) return { unit: 'kom', qty };
+        return { unit: null, qty };
       }
 
       function searchFoods(query) {
@@ -2003,7 +2192,7 @@
         el.weekStrip.innerHTML = keys.map(key => {
           const d = parseDateKey(key);
           const isActive = key === state.selectedKey;
-          const hasData = (state.logs[key] || []).length > 0;
+          const hasData = Array.isArray(state.logs[key]) && state.logs[key].length > 0;
           return `
             <button type="button" class="day-pill ${isActive ? 'active' : ''} ${hasData ? 'has-data' : ''}" data-day-key="${key}">
               <span class="day-pill-name">${DAYS_SHORT[d.getDay()]}</span>
@@ -2014,10 +2203,29 @@
         }).join('');
       }
 
+      function renderEmptyShortcuts() {
+        const prevKey = addDaysToKey(state.selectedKey, -1);
+        const prevEntries = Array.isArray(state.logs[prevKey]) ? state.logs[prevKey] : [];
+        const recent = getRecentEntries(4);
+        const chips = [];
+
+        if (prevEntries.length > 0) {
+          const prevLabel = state.selectedKey === state.todayKey ? 'Kopiraj jučer' : `Kopiraj ${formatShortForKey(prevKey)}`;
+          chips.push(`<button type="button" class="shortcut-pill primary" data-shortcut="copy-prev">${escapeHtml(prevLabel)} (${prevEntries.length})</button>`);
+        }
+
+        recent.forEach((item, idx) => {
+          chips.push(`<button type="button" class="shortcut-pill" data-shortcut="recent" data-recent-idx="${idx}">+ ${escapeHtml(item.label)}</button>`);
+        });
+
+        el.emptyShortcuts.innerHTML = chips.join('');
+        el.emptyShortcuts.classList.toggle('hidden', chips.length === 0);
+      }
+
       function render() {
         const key = state.selectedKey;
         const isToday = key === state.todayKey;
-        const entries = state.logs[key] || [];
+        const entries = Array.isArray(state.logs[key]) ? state.logs[key] : [];
 
         // Header & countdown
         el.dateTitle.textContent = formatTitleForKey(key);
@@ -2026,7 +2234,7 @@
         // Target day label when viewing a past day
         if (isToday) {
           el.targetDayTag.classList.add('hidden');
-          el.quickInput.placeholder = 'piletina 100g, 2 jaja, riza 150...';
+          el.quickInput.placeholder = 'piletina 100g, 2 jaja, 2dl mlijeka...';
           el.emptyTitle.textContent = 'Ništa još upisano danas.';
         } else {
           const shortDay = formatShortForKey(key);
@@ -2062,15 +2270,16 @@
         // Entries list
         el.entryCount.textContent = entries.length > 0 ? `${entries.length}` : '';
         el.emptyState.classList.toggle('hidden', entries.length > 0);
+        if (entries.length === 0) renderEmptyShortcuts();
 
         el.entriesList.innerHTML = '';
         entries.forEach(entry => {
           const li = document.createElement('li');
-          li.className = 'entry-wrap';
+          li.className = entry.id === state.lastAddedId ? 'entry-wrap is-new' : 'entry-wrap';
 
           const canTogglePrep = Boolean(entry.foodSnapshot && !entry.isPiece && hasDistinctCooked(entry.foodSnapshot));
           const prepPill = canTogglePrep
-            ? `<button type="button" class="prep-pill ${entry.prep === 'cooked' ? 'cooked' : ''}" data-action="toggle-prep" data-id="${entry.id}">${entry.prep === 'cooked' ? 'kuhano' : 'sirovo'}</button>`
+            ? `<button type="button" class="prep-pill ${entry.prep === 'cooked' ? 'cooked' : ''}" data-action="toggle-prep" data-id="${escapeHtml(entry.id)}">${entry.prep === 'cooked' ? 'kuhano' : 'sirovo'}</button>`
             : '';
 
           const timeHtml = entry.time ? `<span class="entry-time tabular">${escapeHtml(entry.time)}</span>` : '';
@@ -2081,14 +2290,14 @@
           li.innerHTML = `
             <div class="entry-delete-bg">Obriši</div>
             <div class="entry-card">
-              <div class="entry-info">
+              <div class="entry-info" data-action="edit" data-id="${escapeHtml(entry.id)}">
                 <div class="entry-line">
                   <span class="entry-name">${escapeHtml(entry.label)}</span>
                   <span class="entry-macros tabular">(${entry.protein}g P · ${entry.kcal} kcal)</span>
                 </div>
                 ${metaRow}
               </div>
-              <button type="button" class="entry-remove-btn" data-action="delete" data-id="${entry.id}" aria-label="Obriši unos">
+              <button type="button" class="entry-remove-btn" data-action="delete" data-id="${escapeHtml(entry.id)}" aria-label="Obriši unos">
                 <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -2099,20 +2308,26 @@
           attachSwipeToDelete(li, entry.id);
           el.entriesList.appendChild(li);
         });
+
+        state.lastAddedId = null;
       }
 
       function renderHistoryModal() {
         const keys = getLast7Keys().reverse(); // Today first
         let sumP = 0;
         let sumK = 0;
+        let activeDays = 0;
 
         const rowsHtml = keys.map(key => {
           const { p, k, count } = getDayTotals(key);
-          sumP += p;
-          sumK += k;
+          if (count > 0) {
+            sumP += p;
+            sumK += k;
+            activeDays++;
+          }
           const pPct = Math.min(100, (p / state.goals.protein) * 100);
           const kPct = Math.min(100, (k / state.goals.kcal) * 100);
-          const countLabel = count === 1 ? '1 unos' : `${count} unosa`;
+          const countLabel = formatUnosCount(count);
 
           return `
             <button type="button" class="history-row" data-jump-key="${key}">
@@ -2133,9 +2348,27 @@
           `;
         }).join('');
 
-        el.avgProtein.textContent = `${roundP(sumP / 7)}g`;
-        el.avgKcal.textContent = `${roundK(sumK / 7)} kcal`;
+        const divisor = activeDays || 1;
+        el.avgProtein.textContent = `${roundP(sumP / divisor)}g`;
+        el.avgKcal.textContent = `${roundK(sumK / divisor)} kcal`;
+        el.avgNote.textContent = activeDays === 0
+          ? 'Nema unosa u zadnjih 7 dana.'
+          : (activeDays === 1 ? 'Izračunato na temelju 1 aktivnog dana.' : `Izračunato na temelju ${activeDays} aktivna dana.`);
+        if (activeDays >= 5) el.avgNote.textContent = `Izračunato na temelju ${activeDays} aktivnih dana.`;
         el.historyList.innerHTML = rowsHtml;
+      }
+
+      function hideAutocomplete() {
+        el.autocompleteList.classList.add('hidden');
+        state.acMatches = [];
+        state.acIndex = -1;
+      }
+
+      function renderAutocompleteSelection() {
+        const items = el.autocompleteList.querySelectorAll('.ac-item');
+        items.forEach((item, idx) => {
+          item.classList.toggle('selected', idx === state.acIndex);
+        });
       }
 
       function updateInputAssist() {
@@ -2145,11 +2378,12 @@
         const parsed = parseInput(val);
         if (!parsed || !parsed.namePart) {
           el.livePreview.classList.add('hidden');
-          el.autocompleteList.classList.add('hidden');
+          hideAutocomplete();
           return;
         }
 
         const matches = searchFoods(parsed.namePart);
+        state.acIndex = -1;
 
         if (matches.length > 0) {
           const top = matches[0];
@@ -2161,11 +2395,12 @@
           el.previewHint.textContent = 'Enter';
           el.livePreview.classList.remove('hidden');
 
-          el.autocompleteList.innerHTML = matches.slice(0, 5).map(food => {
+          state.acMatches = matches.slice(0, 5);
+          el.autocompleteList.innerHTML = state.acMatches.map(food => {
             const c = calculateEntry(food, parsed.qty, parsed.unit, state.prepState);
             const hint = (!c.isPiece && hasDistinctCooked(food)) ? ` · ${c.prep === 'cooked' ? 'kuh.' : 'sir.'}` : '';
             return `
-              <button type="button" class="ac-item" data-food-id="${food.id}">
+              <button type="button" class="ac-item" data-food-id="${escapeHtml(food.id)}">
                 <span class="ac-name">${escapeHtml(food.name)}</span>
                 <span class="ac-meta tabular">${c.protein}g P · ${c.kcal} kcal${hint}</span>
               </button>
@@ -2176,7 +2411,7 @@
           el.previewText.textContent = `“${parsed.namePart}” nije u bazi`;
           el.previewHint.textContent = 'Dodaj';
           el.livePreview.classList.remove('hidden');
-          el.autocompleteList.classList.add('hidden');
+          hideAutocomplete();
         }
       }
 
@@ -2192,7 +2427,7 @@
               <div>${escapeHtml(f.name)}</div>
               <div class="custom-food-sub tabular">${f.raw.p}g P · ${f.raw.k} kcal / 100g</div>
             </div>
-            <button type="button" class="entry-remove-btn" data-delete-food="${f.id}" aria-label="Obriši namirnicu">
+            <button type="button" class="entry-remove-btn" data-delete-food="${escapeHtml(f.id)}" aria-label="Obriši namirnicu">
               <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
             </button>
           </div>
@@ -2204,9 +2439,11 @@
       // =========================================================================
       function addEntry(entryData) {
         const key = state.selectedKey;
-        if (!state.logs[key]) state.logs[key] = [];
+        if (!Array.isArray(state.logs[key])) state.logs[key] = [];
+        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        state.lastAddedId = id;
         state.logs[key].unshift({
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          id,
           time: formatTimeNow(),
           ...entryData,
         });
@@ -2221,7 +2458,7 @@
         if (idx === -1) return;
 
         const [removed] = list.splice(idx, 1);
-        state.lastDeleted = { dateKey: key, entry: removed, index: idx };
+        state.lastDeleted = { type: 'entry', dateKey: key, entry: removed, index: idx };
         saveLogs();
         render();
         showToast('Unos obrisan', true);
@@ -2239,6 +2476,39 @@
         entry.kcal = calc.kcal;
         saveLogs();
         render();
+      }
+
+      function openEditModal(id) {
+        const list = state.logs[state.selectedKey] || [];
+        const entry = list.find(e => e.id === id);
+        if (!entry) return;
+
+        state.editingEntryId = id;
+        const isManual = !entry.foodSnapshot;
+
+        el.editQtyWrap.classList.toggle('hidden', isManual);
+        el.editManualWrap.classList.toggle('hidden', !isManual);
+
+        if (isManual) {
+          el.editSubtitle.textContent = 'Ručni unos';
+          el.editPrepWrap.classList.add('hidden');
+          el.eName.value = entry.label;
+          el.eProtein.value = entry.protein;
+          el.eKcal.value = entry.kcal;
+          openModal(el.editModal);
+          setTimeout(() => el.eName.focus(), 100);
+        } else {
+          el.editSubtitle.textContent = entry.foodSnapshot.name;
+          el.eQtyLabel.textContent = `Količina (${entry.unit})`;
+          el.eQty.value = entry.qty;
+          const canTogglePrep = !entry.isPiece && hasDistinctCooked(entry.foodSnapshot);
+          el.editPrepWrap.classList.toggle('hidden', !canTogglePrep);
+          state.editingPrep = entry.prep || 'raw';
+          el.ePrepRaw.classList.toggle('active', state.editingPrep === 'raw');
+          el.ePrepCooked.classList.toggle('active', state.editingPrep === 'cooked');
+          openModal(el.editModal);
+          setTimeout(() => { el.eQty.focus(); el.eQty.select(); }, 100);
+        }
       }
 
       function commitFood(food, qty, unit) {
@@ -2268,56 +2538,85 @@
         el.toastMessage.textContent = message;
         el.toastUndoBtn.classList.toggle('hidden', !withUndo);
         el.toast.classList.add('show');
-        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3500);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 4000);
       }
 
       function openModal(modal) {
+        hideAutocomplete();
         modal.classList.remove('hidden');
       }
 
+      function hasOpenModal() {
+        return ALL_MODALS.some(m => !m.classList.contains('hidden'));
+      }
+
       function closeAllModals() {
-        [el.historyModal, el.customFoodModal, el.manualModal, el.settingsModal].forEach(m => m.classList.add('hidden'));
+        ALL_MODALS.forEach(m => m.classList.add('hidden'));
         state.confirmClear = false;
+        state.editingEntryId = null;
         el.clearTodayLabel.textContent = 'Resetiraj današnje unose';
       }
 
       // =========================================================================
-      // 9. TOUCH SWIPE-TO-DELETE
+      // 9. TOUCH SWIPE-TO-DELETE (with directional lock & touchcancel)
       // =========================================================================
       function attachSwipeToDelete(li, entryId) {
         const card = li.querySelector('.entry-card');
         let startX = 0;
+        let startY = 0;
         let currentX = 0;
-        let swiping = false;
+        let direction = null; // null | 'h' | 'v'
+        let active = false;
+
+        function resetCard() {
+          active = false;
+          direction = null;
+          currentX = 0;
+          card.classList.remove('swiping');
+          card.style.transform = 'translateX(0)';
+        }
 
         card.addEventListener('touchstart', e => {
           if (e.touches.length !== 1) return;
           startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
           currentX = 0;
-          swiping = true;
-          card.classList.add('swiping');
+          direction = null;
+          active = true;
         }, { passive: true });
 
         card.addEventListener('touchmove', e => {
-          if (!swiping) return;
+          if (!active) return;
           const dx = e.touches[0].clientX - startX;
-          if (dx < 0) {
+          const dy = e.touches[0].clientY - startY;
+
+          if (direction === null) {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+            direction = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+            if (direction === 'h') card.classList.add('swiping');
+          }
+
+          if (direction === 'h' && dx < 0) {
             currentX = Math.max(-110, dx);
             card.style.transform = `translateX(${currentX}px)`;
           }
         }, { passive: true });
 
         card.addEventListener('touchend', () => {
-          if (!swiping) return;
-          swiping = false;
+          if (!active) return;
+          const shouldDelete = direction === 'h' && currentX < -70;
+          active = false;
+          direction = null;
           card.classList.remove('swiping');
-          if (currentX < -70) {
+          if (shouldDelete) {
             card.style.transform = 'translateX(-100%)';
             setTimeout(() => deleteEntry(entryId), 150);
           } else {
             card.style.transform = 'translateX(0)';
           }
         });
+
+        card.addEventListener('touchcancel', resetCard);
       }
 
       // =========================================================================
@@ -2361,10 +2660,40 @@
       });
 
       el.quickInput.addEventListener('input', updateInputAssist);
+      el.quickInput.addEventListener('keydown', e => {
+        const acOpen = !el.autocompleteList.classList.contains('hidden') && state.acMatches.length > 0;
+        if (!acOpen) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.acIndex = (state.acIndex + 1) % state.acMatches.length;
+          renderAutocompleteSelection();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.acIndex = state.acIndex <= 0 ? state.acMatches.length - 1 : state.acIndex - 1;
+          renderAutocompleteSelection();
+        } else if (e.key === 'Enter' && state.acIndex >= 0) {
+          e.preventDefault();
+          const food = state.acMatches[state.acIndex];
+          if (food) {
+            const parsed = parseInput(el.quickInput.value);
+            commitFood(food, parsed ? parsed.qty : null, parsed ? parsed.unit : null);
+          }
+        }
+      });
+
       el.clearInputBtn.addEventListener('click', () => {
         el.quickInput.value = '';
         updateInputAssist();
         el.quickInput.focus();
+      });
+
+      el.livePreview.addEventListener('click', () => {
+        if (typeof el.quickAddForm.requestSubmit === 'function') {
+          el.quickAddForm.requestSubmit();
+        } else {
+          el.quickAddForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }
       });
 
       el.autocompleteList.addEventListener('click', e => {
@@ -2377,12 +2706,59 @@
         el.quickInput.focus();
       });
 
+      el.emptyShortcuts.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-shortcut]');
+        if (!btn) return;
+        const kind = btn.dataset.shortcut;
+        if (kind === 'copy-prev') {
+          const prevKey = addDaysToKey(state.selectedKey, -1);
+          const prevEntries = Array.isArray(state.logs[prevKey]) ? state.logs[prevKey] : [];
+          if (prevEntries.length === 0) return;
+          const nowTime = formatTimeNow();
+          state.logs[state.selectedKey] = prevEntries.map((item, i) => ({
+            ...item,
+            id: `${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+            time: nowTime,
+          }));
+          saveLogs();
+          render();
+          showToast(`Kopirano ${formatUnosCount(prevEntries.length)}`);
+        } else if (kind === 'recent') {
+          const idx = parseInt(btn.dataset.recentIdx, 10);
+          const recent = getRecentEntries(4);
+          const item = recent[idx];
+          if (!item) return;
+          addEntry({
+            label: item.label,
+            protein: item.protein,
+            kcal: item.kcal,
+            qty: item.qty,
+            unit: item.unit,
+            isPiece: item.isPiece,
+            prep: item.prep,
+            foodSnapshot: item.foodSnapshot || null,
+          });
+        }
+      });
+
       document.addEventListener('click', e => {
         const chip = e.target.closest('.example-chip');
-        if (!chip) return;
-        el.quickInput.value = chip.dataset.example;
-        updateInputAssist();
-        el.quickInput.focus();
+        if (chip) {
+          el.quickInput.value = chip.dataset.example;
+          updateInputAssist();
+          el.quickInput.focus();
+          return;
+        }
+        if (!el.bottomBar.contains(e.target)) {
+          hideAutocomplete();
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (hasOpenModal()) closeAllModals();
+          else hideAutocomplete();
+        }
       });
 
       el.quickAddForm.addEventListener('submit', e => {
@@ -2413,10 +2789,52 @@
           el.cfSaveDb.checked = true;
           el.cfCookedFields.classList.add('hidden');
           el.customFoodSubtitle.textContent = `Dodat će se ${state.pendingCustom.qty}${state.pendingCustom.unit}`;
-          el.autocompleteList.classList.add('hidden');
+          hideAutocomplete();
           openModal(el.customFoodModal);
           setTimeout(() => el.cfProtein.focus(), 100);
         }
+      });
+
+      el.ePrepRaw.addEventListener('click', () => {
+        state.editingPrep = 'raw';
+        el.ePrepRaw.classList.add('active');
+        el.ePrepCooked.classList.remove('active');
+      });
+
+      el.ePrepCooked.addEventListener('click', () => {
+        state.editingPrep = 'cooked';
+        el.ePrepRaw.classList.remove('active');
+        el.ePrepCooked.classList.add('active');
+      });
+
+      el.editForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const list = state.logs[state.selectedKey] || [];
+        const entry = list.find(item => item.id === state.editingEntryId);
+        if (!entry) return;
+
+        if (!entry.foodSnapshot) {
+          const name = el.eName.value.trim();
+          if (!name) return;
+          entry.label = name;
+          entry.protein = roundP(Math.max(0, parseFloat(el.eProtein.value) || 0));
+          entry.kcal = roundK(Math.max(0, parseFloat(el.eKcal.value) || 0));
+        } else {
+          const newQty = parseFloat(el.eQty.value);
+          if (isNaN(newQty) || newQty <= 0) return;
+          const unitArg = entry.isPiece ? 'kom' : entry.unit;
+          const calc = calculateEntry(entry.foodSnapshot, newQty, unitArg, state.editingPrep);
+          entry.qty = calc.qty;
+          entry.label = calc.label;
+          entry.prep = calc.prep;
+          entry.protein = calc.protein;
+          entry.kcal = calc.kcal;
+        }
+
+        saveLogs();
+        render();
+        closeAllModals();
+        showToast('Unos ažuriran');
       });
 
       el.cfToggleCooked.addEventListener('click', () => {
@@ -2463,8 +2881,8 @@
       el.manualForm.addEventListener('submit', e => {
         e.preventDefault();
         const name = el.mName.value.trim();
-        const p = roundP(parseFloat(el.mProtein.value) || 0);
-        const k = roundK(parseFloat(el.mKcal.value) || 0);
+        const p = roundP(Math.max(0, parseFloat(el.mProtein.value) || 0));
+        const k = roundK(Math.max(0, parseFloat(el.mKcal.value) || 0));
         if (!name) return;
 
         addEntry({
@@ -2481,18 +2899,24 @@
       });
 
       el.entriesList.addEventListener('click', e => {
-        const btn = e.target.closest('button[data-action]');
+        const btn = e.target.closest('[data-action]');
         if (!btn) return;
         const { action, id } = btn.dataset;
         if (action === 'delete') deleteEntry(id);
-        if (action === 'toggle-prep') toggleEntryPrep(id);
+        else if (action === 'toggle-prep') toggleEntryPrep(id);
+        else if (action === 'edit') openEditModal(id);
       });
 
       el.toastUndoBtn.addEventListener('click', () => {
         if (!state.lastDeleted) return;
-        const { dateKey, entry, index } = state.lastDeleted;
-        if (!state.logs[dateKey]) state.logs[dateKey] = [];
-        state.logs[dateKey].splice(index, 0, entry);
+        if (state.lastDeleted.type === 'entry') {
+          const { dateKey, entry, index } = state.lastDeleted;
+          if (!Array.isArray(state.logs[dateKey])) state.logs[dateKey] = [];
+          state.logs[dateKey].splice(index, 0, entry);
+        } else if (state.lastDeleted.type === 'day') {
+          const { dateKey, entries } = state.lastDeleted;
+          state.logs[dateKey] = entries;
+        }
         state.lastDeleted = null;
         saveLogs();
         render();
@@ -2584,13 +3008,53 @@
         reader.onload = () => {
           try {
             const data = JSON.parse(String(reader.result));
-            if (data.logs && typeof data.logs === 'object') state.logs = data.logs;
-            if (Array.isArray(data.customFoods)) state.customFoods = data.customFoods;
-            if (data.goals && typeof data.goals === 'object') state.goals = { ...state.goals, ...data.goals };
+            if (!data || typeof data !== 'object' || Array.isArray(data)) {
+              throw new Error('Invalid root object');
+            }
+
+            if (data.logs !== undefined) {
+              if (!data.logs || typeof data.logs !== 'object' || Array.isArray(data.logs)) {
+                throw new Error('Invalid logs');
+              }
+              const cleanLogs = {};
+              for (const [k, v] of Object.entries(data.logs)) {
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !Array.isArray(v)) continue;
+                cleanLogs[k] = v.filter(item =>
+                  item && typeof item === 'object' &&
+                  typeof item.label === 'string' &&
+                  Number.isFinite(Number(item.protein)) &&
+                  Number.isFinite(Number(item.kcal))
+                ).map(item => ({
+                  ...item,
+                  id: item.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                  protein: roundP(Math.max(0, Number(item.protein))),
+                  kcal: roundK(Math.max(0, Number(item.kcal))),
+                }));
+              }
+              state.logs = cleanLogs;
+            }
+
+            if (data.customFoods !== undefined) {
+              if (!Array.isArray(data.customFoods)) throw new Error('Invalid customFoods');
+              state.customFoods = data.customFoods.filter(f =>
+                f && typeof f === 'object' &&
+                typeof f.name === 'string' &&
+                f.raw && Number.isFinite(Number(f.raw.p)) && Number.isFinite(Number(f.raw.k))
+              );
+            }
+
+            if (data.goals && typeof data.goals === 'object') {
+              const gp = Number(data.goals.protein);
+              const gk = Number(data.goals.kcal);
+              if (Number.isFinite(gp) && gp > 0) state.goals.protein = Math.round(gp);
+              if (Number.isFinite(gk) && gk > 0) state.goals.kcal = Math.round(gk);
+            }
+
             if (typeof data.resetHour === 'number' && data.resetHour >= 0 && data.resetHour <= 6) {
-              state.resetHour = data.resetHour;
+              state.resetHour = Math.floor(data.resetHour);
               saveResetHour();
             }
+
             saveLogs();
             saveCustomFoods();
             saveGoals();
@@ -2615,15 +3079,19 @@
           el.clearTodayLabel.textContent = 'Klikni ponovno za potvrdu';
           return;
         }
+        const prev = Array.isArray(state.logs[state.todayKey]) ? [...state.logs[state.todayKey]] : [];
+        if (prev.length > 0) {
+          state.lastDeleted = { type: 'day', dateKey: state.todayKey, entries: prev };
+        }
         state.logs[state.todayKey] = [];
         saveLogs();
         render();
         closeAllModals();
-        showToast('Današnji unosi resetirani');
+        showToast('Današnji unosi resetirani', prev.length > 0);
       });
 
       document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', closeAllModals));
-      [el.historyModal, el.customFoodModal, el.manualModal, el.settingsModal].forEach(modal => {
+      ALL_MODALS.forEach(modal => {
         modal.addEventListener('click', e => {
           if (e.target === modal) closeAllModals();
         });
